@@ -1,0 +1,117 @@
+# Phase 4 core-suitability training configuration.
+#
+# Every random operation uses this seed.  The test split is created before any
+# tuning and is only evaluated once, after model and ensemble selection.
+seed: 42
+
+paths:
+  core: data/processed/core.parquet
+  models_dir: models
+  reports_dir: reports
+  optuna_storage: reports/optuna_core.db
+  metrics_csv: reports/core_metrics.csv
+  metrics_json: reports/core_metrics.json
+  metrics_md: reports/core_metrics.md
+  robustness_csv: reports/core_robustness.csv
+  kaggle_json: reports/core_kaggle_subset.json
+
+split:
+  train_fraction: 0.70
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  stratify: true
+
+cv:
+  folds: 5
+  shuffle: true
+
+tuning:
+  # The default is deliberately 40.  Expensive models have explicit caps
+  # because a single SVM/MLP fit is much more costly than a tree or KNN fit.
+  default_trials: 40
+  trials:
+    decision_tree: 40
+    random_forest: 40
+    knn: 40
+    svm: 6
+    logistic_regression: 16
+    gaussian_nb: 40
+    lightgbm: 16
+    xgboost: 12
+    mlp: 8
+  # Hyperparameter search runs on a stratified subsample of the training split.
+  # The selected pipeline is refit on all training rows, and the test rows are
+  # never part of tuning.
+  search_rows: 20000
+  study_prefix: core
+  timeout_seconds:
+    decision_tree: 600
+    random_forest: 1200
+    knn: 600
+    svm: 1800
+    logistic_regression: 1200
+    gaussian_nb: 600
+    lightgbm: 1800
+    xgboost: 1800
+    mlp: 1200
+
+features:
+  numeric:
+    - N
+    - P
+    - K
+    - ph
+    - temperature
+    - humidity
+    - rainfall
+  optional:
+    - soil_type
+    - season
+    - water_source
+  categorical:
+    - soil_type
+    - season
+    - water_source
+  feature_sets:
+    - numeric
+    - numeric_optional
+
+preprocessing:
+  categorical_min_frequency: 10
+  add_numeric_missing_indicator: true
+
+calibration:
+  models:
+    - svm
+    - random_forest
+  methods:
+    - sigmoid
+    - isotonic
+  cv: 3
+
+ensemble:
+  soft_vote_size: 4
+  stacking_size: 3
+  stacking_cv: 3
+  meta_learner: logistic_regression
+
+selection:
+  metric: log_loss
+  final_refit_on_train_plus_validation: true
+
+robustness:
+  feature_drop_counts: [1, 2, 3]
+  noise_sigmas: [0.01, 0.05, 0.10, 0.20]
+  noise_repeats: 2
+
+kaggle_subset:
+  source: K
+  test_size: 0.20
+  random_state: 42
+
+figures:
+  dpi: 160
+  top_confusions: 20
+  shap_sample: 300
+  learning_curve_sizes: [0.2, 0.4, 0.6, 0.8, 1.0]
+  learning_curve_cv: 3

@@ -1,0 +1,191 @@
+fusion:
+  weights:
+    core: 0.4
+    context: 0.5
+    econ: 0.1
+  lambda_risk: 0.5
+  top_k: 5
+  season_filter: true
+  confidence:
+    high_margin: 0.06
+    low_margin: 0.02
+    high_agreement: 0.67
+    low_agreement: 0.34
+  disclaimer: Indicative decision support only. It is not a field trial, a yield forecast,
+    or a substitute for local agronomic advice.
+tuning:
+  protocol: temporal_validation_2009_2010_context_trained_through_2008
+  validation_years:
+  - 2009
+  - 2010
+  validation_context_train_end: 2008
+  test_years:
+  - 2011
+  - 2015
+  test_context_train_end: 2010
+  w_core_min: 0.4
+  w_context_min: 0.1
+  w_econ_min: 0.1
+  grid_step: 0.05
+  lambda_values:
+  - 0.0
+  - 0.25
+  - 0.5
+  - 0.75
+  - 1.0
+  objective: top3_hit_rate
+  grid_size: 210
+  selected_validation:
+    top1: 0.68629
+    top3: 0.859236
+    mrr: 0.779544
+    coverage: 0.991627
+    rows: 3822
+    other_excluded: 20
+    true_filtered: 32
+  top_candidates:
+  - weights:
+      core: 0.4
+      context: 0.5
+      econ: 0.1
+    lambda_risk: 0.5
+    top1: 0.68629
+    top3: 0.859236
+    mrr: 0.779544
+  - weights:
+      core: 0.4
+      context: 0.5
+      econ: 0.1
+    lambda_risk: 0.75
+    top1: 0.687075
+    top3: 0.857928
+    mrr: 0.779728
+  - weights:
+      core: 0.4
+      context: 0.5
+      econ: 0.1
+    lambda_risk: 1.0
+    top1: 0.688645
+    top3: 0.857666
+    mrr: 0.780342
+  - weights:
+      core: 0.4
+      context: 0.5
+      econ: 0.1
+    lambda_risk: 0.25
+    top1: 0.684197
+    top3: 0.85662
+    mrr: 0.778053
+  - weights:
+      core: 0.4
+      context: 0.5
+      econ: 0.1
+    lambda_risk: 0.0
+    top1: 0.681842
+    top3: 0.849555
+    mrr: 0.77533
+  - weights:
+      core: 0.45
+      context: 0.45
+      econ: 0.1
+    lambda_risk: 1.0
+    top1: 0.63213
+    top3: 0.84877
+    mrr: 0.749218
+  - weights:
+      core: 0.45
+      context: 0.45
+      econ: 0.1
+    lambda_risk: 0.75
+    top1: 0.630822
+    top3: 0.84877
+    mrr: 0.748801
+  - weights:
+      core: 0.45
+      context: 0.45
+      econ: 0.1
+    lambda_risk: 0.5
+    top1: 0.628467
+    top3: 0.847462
+    mrr: 0.747377
+  - weights:
+      core: 0.4
+      context: 0.45
+      econ: 0.15
+    lambda_risk: 1.0
+    top1: 0.669021
+    top3: 0.846677
+    mrr: 0.766895
+  - weights:
+      core: 0.4
+      context: 0.45
+      econ: 0.15
+    lambda_risk: 0.75
+    top1: 0.666928
+    top3: 0.846677
+    mrr: 0.766169
+  test_ablation:
+    core_only:
+      weights:
+        core: 1.0
+        context: 0.0
+        econ: 0.0
+      lambda_risk: 0.5
+      rows: 7104
+      other_excluded: 69
+      top1: 0.221706
+      top3: 0.364302
+      mrr: 0.344308
+      coverage: 0.999296
+      true_filtered: 5
+    context_only:
+      weights:
+        core: 0.0
+        context: 1.0
+        econ: 0.0
+      lambda_risk: 0.5
+      rows: 7104
+      other_excluded: 69
+      top1: 0.759994
+      top3: 0.917652
+      mrr: 0.840997
+      coverage: 0.999296
+      true_filtered: 5
+    core_plus_context:
+      weights:
+        core: 0.4444444444444445
+        context: 0.5555555555555556
+        econ: 0.0
+      lambda_risk: 0.5
+      rows: 7104
+      other_excluded: 69
+      top1: 0.687078
+      top3: 0.867117
+      mrr: 0.785266
+      coverage: 0.999296
+      true_filtered: 5
+    core_plus_context_plus_econ:
+      weights:
+        core: 0.4
+        context: 0.5
+        econ: 0.1
+      lambda_risk: 0.5
+      rows: 7104
+      other_excluded: 69
+      top1: 0.685107
+      top3: 0.865146
+      mrr: 0.783771
+      coverage: 0.999296
+      true_filtered: 5
+  notes:
+  - No random row split was used.
+  - Validation context prior trained through 2008; test context prior trained through
+    2010.
+  - The test slice never participated in weight tuning.
+  - Economics is relative only; absolute currency values are forbidden.
+paths:
+  profile: data/processed/district_profile.parquet
+  econ_table: models/econ_table.parquet
+  report: reports/system_eval.md
+  metrics: reports/fusion_metrics.json
+  model_card: models/model_card.json

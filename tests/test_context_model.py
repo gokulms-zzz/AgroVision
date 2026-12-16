@@ -1,0 +1,380 @@
+"""Phase 5 Stage 2 context-prior artifact, split and report contracts.
+
+The tests load the artifacts produced by ``scripts/train_phase5.py`` and check
+the promises the stage makes: no district/year/outcome leakage, no random row
+split, a real district+season baseline on both protocols, a finite grouped CV,
+and an explicit honesty note about what a district-panel dominant crop means.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from src.models.context_pipeline import (
+    DistrictSeasonPrior,
+    align_probabilities,
+    evaluate_aligned,
+    load_context_training_frame,
+    temporal_masks,
+)
+from src.models.context_schema import (
+    CONTEXT_CATEGORICAL_FEATURES,
+    CONTEXT_FEATURES,
+    CONTEXT_NUMERIC_FEATURES,
+    DISPLAY_NAMES,
+    FORBIDDEN_CONTEXT_FEATURES,
+    GROUP_KEY,
+    MODEL_KEYS,
+    RARE_LABEL,
+    SOIL_COLUMNS,
+    TARGET,
+    YEAR_COLUMN,
+    validate_context_features,
+)
+from src.models.predict_context import (
+    load_context_bundle,
+    predict_proba,
+    predict_top_k,
+)
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+MODELS_DIR = PROJECT_ROOT / "models"
+REPORTS_DIR = PROJECT_ROOT / "reports"
+ARTIFACT = MODELS_DIR / "context_model.joblib"
+MODEL_CARD = MODELS_DIR / "model_card.json"
+METRICS_CSV = REPORTS_DIR / "context_metrics.csv"
+METRICS_JSON = REPORTS_DIR / "context_metrics.json"
+METRICS_MD = REPORTS_DIR / "context_metrics.md"
+
+REQUIRED_METRIC_COLUMNS = {
+    "protocol",
+    "candidate",
+    "display_name",
+    "family",
+    "n_folds",
+    "rows",
+    "top1",
+    "top3",
+    "macro_f1",
+    "log_loss",
+    "ece",
+    "unseen_true_rows",
+    "baseline_top1",
+    "baseline_top3",
+    "baseline_macro_f1",
+    "baseline_log_loss",
+    "baseline_ece",
+    "top1_delta_vs_baseline",
+    "log_loss_delta_vs_baseline",
+    "notes",
+}
+
+
+def _card() -> dict:
+    return json.loads(MODEL_CARD.read_text(encoding="utf-8"))
+
+
+def _context_card() -> dict:
+    card = _card()
+    assert "context_prior" in card
+    return card["context_prior"]
+
+
+def _bundle() -> dict:
+    return load_context_bundle(MODELS_DIR)
+
+
+def _assert_top_k(rows: list[dict], expected: int = 3) -> None:
+    assert len(rows) == expected
+    probabilities = [float(row["probability"]) for row in rows]
+    assert probabilities == sorted(probabilities, reverse=True)
+    assert all(0.0 <= value <= 1.0 for value in probabilities)
+    assert [row["rank"] for row in rows] == list(range(1, expected + 1))
+    assert len({row["crop"] for row in rows}) == expected
+
+
+# ---------------------------------------------------------------------------
+# Schema and label join
+# ---------------------------------------------------------------------------
+
+
+def test_context_features_exclude_identifiers_year_and_outcomes() -> None:
+    validate_context_features()
+    assert set(CONTEXT_FEATURES) == set(CONTEXT_NUMERIC_FEATURES) | set(
+    CONTEXT_CATEGORICAL_FEATURES
+    )
+    assert not set(CONTEXT_FEATURES) & FORBIDDEN_CONTEXT_FEATURES
+    for forbidden in [
+        "district_key",
+        "state",
+        "district",
+        "crop_year",
+        "dominant_crop",
+        "dominant_share",
+        "dominant_yield",
+        "top3_crops",
+        "total_area_ha",
+    ]:
+        assert forbidden not in CONTEXT_FEATURES
+    assert "season" in CONTEXT_FEATURES
+    assert len(SOIL_COLUMNS) == 20
+    assert set(SOIL_COLUMNS).issubset(CONTEXT_FEATURES)
+
+
+def test_context_parquet_contract_is_preserved_and_target_joined_only_as_label() -> None:
+    context = pd.read_parquet(PROJECT_ROOT / "data" / "processed" / "context.parquet")
+    assert "dominant_crop" not in context.columns
+    frame, policy = load_context_training_frame(
+        PROJECT_ROOT / "data" / "processed" / "context.parquet",
+        PROJECT_ROOT / "india_district_crop_dataset_1997_2015.csv",
+    )
+    assert len(frame) == 34_903
+    assert frame[GROUP_KEY].nunique() == 652
+    assert frame[TARGET].notna().all()
+    assert policy["classes_after_grouping"] == sorted(frame[TARGET].unique())
+    assert RARE_LABEL in policy["classes_after_grouping"]
+    assert len(policy["rare_crops"]) == 23
+    assert policy["rows_grouped_into_rare_label"] == 229
+    assert policy["min_rows"] == 30
+    assert set(CONTEXT_FEATURES).issubset(frame.columns)
+    assert TARGET not in CONTEXT_FEATURES
+
+
+# ---------------------------------------------------------------------------
+# Artifact and inference API
+# ---------------------------------------------------------------------------
+
+
+def test_context_artifact_contract() -> None:
+    assert ARTIFACT.exists(), "Run scripts/train_phase5.py first"
+    size_mb = ARTIFACT.stat().st_size / 1_000_000.0
+    # The selected soft-voting bundle contains a 39-class LightGBM (500 rounds
+    # per class) plus a 500-tree Random Forest, so it is intentionally larger
+    # than a single-model artifact. It is regenerated by the training script and
+    # is not committed to git.
+    assert size_mb < 400.0
+
+    bundle = _bundle()
+    assert bundle["artifact_type"] == "context_prior"
+    assert bundle["model_family"] == "agrovision_context_prior_v1"
+    assert bundle["target"] == "dominant_crop"
+    assert bundle["group_key"] == "district_key"
+    assert bundle["feature_columns"] == CONTEXT_FEATURES
+    assert bundle["numeric_features"] == CONTEXT_NUMERIC_FEATURES
+    assert bundle["categorical_features"] == CONTEXT_CATEGORICAL_FEATURES
+    assert not set(bundle["feature_columns"]) & FORBIDDEN_CONTEXT_FEATURES
+    assert len(bundle["classes"]) == 39
+    assert len(set(bundle["classes"])) == 39
+    assert RARE_LABEL in bundle["classes"]
+    assert set(bundle["classes"]) == {
+        str(value) for value in bundle["estimator"].classes_
+    }
+    assert bundle["label_policy"]["rare_crops"] == sorted(
+        bundle["label_policy"]["rare_crops"]
+    )
+    assert len(bundle["label_policy"]["rare_crops"]) == 23
+    assert bundle["training_rows"] == 34_903
+    assert bundle["trained_on"] == "all labelled context rows"
+    assert bundle["dataset"]["districts"] == 652
+    assert bundle["dataset"]["years"] == [1997, 2015]
+    assert bundle["dataset"]["rows"] == 34_903
+    assert bundle["selection"]["random_row_split_used"] is False
+    assert bundle["selection"]["temporal_test_used_for_selection"] is False
+    assert bundle["selection"]["protocol"] == "group_kfold_unseen_districts"
+    assert bundle["selection"]["metric"] == "log_loss"
+    assert bundle["random_state"] == 42
+    assert bundle["honesty_note"]
+
+
+def test_context_inference_api_handles_full_and_partial_input() -> None:
+    context = pd.read_parquet(PROJECT_ROOT / "data" / "processed" / "context.parquet")
+    row = context.iloc[0]
+    full_input = {
+        column: (str(row[column]) if column == "season" else float(row[column]))
+        for column in CONTEXT_FEATURES
+    }
+    predictions = predict_top_k(full_input, 3)
+    _assert_top_k(predictions)
+    assert predictions[0]["model"]["kind"] == "context_prior"
+    assert predictions[0]["crop"] in _bundle()["classes"]
+
+    fractional = predict_proba(full_input)
+    assert len(fractional) == 39
+    assert sum(fractional.values()) == pytest.approx(1.0, abs=1e-6)
+    assert all(np.isfinite(value) and value >= 0.0 for value in fractional.values())
+
+    minimal = predict_top_k(
+        {"lat": float(row["centroid_lat"]), "lon": float(row["centroid_lon"]), "season": "Kharif"},
+        3,
+    )
+    _assert_top_k(minimal)
+    assert sum(predict_proba({"lat": 20.0, "lon": 78.0, "season": "Rabi"}).values()) == pytest.approx(
+        1.0, abs=1e-6
+    )
+
+    with pytest.raises(ValueError):
+        predict_top_k(full_input, 0)
+    with pytest.raises(ValueError):
+        predict_top_k(full_input, 40)
+
+
+# ---------------------------------------------------------------------------
+# Splits, baseline and probability alignment
+# ---------------------------------------------------------------------------
+
+
+def test_temporal_split_is_strict_and_disjoint() -> None:
+    context = pd.read_parquet(PROJECT_ROOT / "data" / "processed" / "context.parquet")
+    frame, _ = load_context_training_frame(
+        PROJECT_ROOT / "data" / "processed" / "context.parquet",
+        PROJECT_ROOT / "india_district_crop_dataset_1997_2015.csv",
+    )
+    train_mask, test_mask = temporal_masks(frame, train_end=2010, test_start=2011)
+    assert train_mask.sum() == 27_730
+    assert test_mask.sum() == 7_173
+    assert not (train_mask & test_mask).any()
+    assert frame.loc[train_mask, YEAR_COLUMN].max() <= 2010
+    assert frame.loc[test_mask, YEAR_COLUMN].min() >= 2011
+    assert len(context) == len(frame)
+
+
+def test_baseline_falls_back_for_an_unseen_district() -> None:
+    frame = pd.DataFrame(
+        {
+            "district_key": ["A", "A", "A", "B", "B", "B"],
+            "season": ["Kharif"] * 6,
+            "dominant_crop": ["rice", "rice", "wheat", "wheat", "wheat", "rice"],
+        }
+    )
+    X = frame[["district_key", "season"]]
+    baseline = DistrictSeasonPrior()
+    baseline.fit(X, frame["dominant_crop"])
+    unseen = pd.DataFrame(
+        {"district_key": ["UNSEEN", "UNSEEN"], "season": ["Kharif", "Rabi"]}
+    )
+    probabilities = baseline.predict_proba(unseen)
+    assert probabilities.shape == (2, len(baseline.classes_))
+    assert np.allclose(probabilities.sum(axis=1), 1.0)
+    assert baseline.predict(unseen)[0] == "rice"
+    # Rabi has no observations, so the global mode is the final fallback.
+    assert baseline.predict(unseen)[1] == "rice"
+
+
+def test_probability_alignment_scores_an_unseen_true_label_finitely() -> None:
+    probabilities = np.array([[0.8, 0.2], [0.4, 0.6]])
+    aligned = align_probabilities(probabilities, ["a", "b"], ["a", "b", "c"])
+    assert aligned.shape == (2, 3)
+    assert np.allclose(aligned.sum(axis=1), 1.0)
+    assert np.allclose(aligned[:, 2], 0.0)
+
+    result = evaluate_aligned(
+        ["a", "c"], probabilities, ["a", "b"], ["a", "b", "c"]
+    )
+    assert result.unseen_true_rows == 1
+    assert np.isfinite(result.log_loss)
+    assert 0.0 <= result.top1 <= 1.0
+    assert 0.0 <= result.top3 <= 1.0
+
+
+# ---------------------------------------------------------------------------
+# Metrics, reports and model card
+# ---------------------------------------------------------------------------
+
+
+def test_context_metrics_compare_all_models_to_baseline_on_both_protocols() -> None:
+    assert METRICS_CSV.exists(), "Run scripts/train_phase5.py first"
+    metrics = pd.read_csv(METRICS_CSV)
+    assert REQUIRED_METRIC_COLUMNS.issubset(metrics.columns)
+    assert set(metrics["protocol"]) == {
+        "group_kfold_unseen_districts",
+        "temporal_2011_2015",
+    }
+    for protocol in metrics["protocol"].unique():
+        subset = metrics.loc[metrics["protocol"].eq(protocol)]
+        assert "baseline" in set(subset["candidate"])
+        assert set(MODEL_KEYS).issubset(set(subset["candidate"]))
+        baseline = subset.loc[subset["candidate"].eq("baseline")].iloc[0]
+        assert baseline["top1_delta_vs_baseline"] == pytest.approx(0.0)
+        assert baseline["log_loss_delta_vs_baseline"] == pytest.approx(0.0)
+    for column in ["top1", "top3", "macro_f1", "ece"]:
+        assert metrics[column].between(0.0, 1.0).all(), column
+    assert (metrics["log_loss"] >= 0.0).all()
+    assert (metrics["top3"] + 1e-9 >= metrics["top1"]).all()
+    assert metrics["rows"].gt(0).all()
+    assert metrics["n_folds"].gt(0).all()
+
+    grouped = metrics.loc[
+        metrics["protocol"].eq("group_kfold_unseen_districts")
+    ]
+    assert grouped["rows"].eq(34_903).all()
+    temporal = metrics.loc[metrics["protocol"].eq("temporal_2011_2015")]
+    assert temporal["rows"].eq(7_173).all()
+
+    selected = _context_card()["selection"]["selected_model"]
+    assert selected in MODEL_KEYS
+    assert selected in set(metrics["candidate"])
+    assert DISPLAY_NAMES[selected]
+
+
+def test_context_report_and_card_state_the_split_and_honesty_contract() -> None:
+    payload = json.loads(METRICS_JSON.read_text(encoding="utf-8"))
+    assert payload["random_row_split_used"] is False
+    assert payload["temporal_test_used_for_selection"] is False
+    assert payload["dataset"]["rows"] == 34_903
+    assert payload["dataset"]["districts"] == 652
+    assert payload["label_policy"]["min_rows"] == 30
+    assert payload["label_policy"]["rare_label"] == RARE_LABEL
+    assert set(payload["protocols"]) == {
+        "group_kfold_unseen_districts",
+        "temporal_2011_2015",
+    }
+    assert "GroupKFold" in payload["protocols"]["group_kfold_unseen_districts"]["definition"]
+    assert "2010" in payload["protocols"]["temporal_2011_2015"]["definition"]
+    assert "2011" in payload["protocols"]["temporal_2011_2015"]["definition"]
+    assert payload["selection"]["temporal_test_used_for_selection"] is False
+
+    text = METRICS_MD.read_text(encoding="utf-8")
+    for phrase in [
+        "# Phase 5 Stage 2 context-prior metrics",
+        "GroupKFold",
+        "2011-2015",
+        "No random row split",
+        "most common",
+        "Other",
+        "Honesty note",
+        "not a field trial",
+        "never receives the district key",
+        "Stage 3 economics is synthetic",
+    ]:
+        assert phrase in text, phrase
+    assert _context_card()["honesty_note"] in text
+
+    card = _context_card()
+    assert card["model_family"] == "agrovision_context_prior_v1"
+    assert card["random_row_split_used"] is False
+    assert card["temporal_test_used_for_selection"] is False
+    assert card["splits"]["group_kfold_unseen_districts"]["random_row_split"] is False
+    assert card["splits"]["temporal"]["random_row_split"] is False
+    assert card["metrics"]["group_kfold_unseen_districts"]["baseline"]["top1"] >= 0.0
+    assert card["metrics"]["temporal_2011_2015"]["baseline"]["top1"] >= 0.0
+    assert card["artifacts"]["context_model"]["path"].endswith(
+        "context_model.joblib"
+    )
+    assert Path(PROJECT_ROOT / card["artifacts"]["context_model"]["path"]).exists()
+
+
+def test_context_model_card_preserves_legacy_and_core_sections() -> None:
+    card = _card()
+    assert card["model_family"] == "agrovision_legacy_v1"
+    assert card["metrics"]["best_k"] == 1
+    assert "artifact_files" in card
+    assert "core_suitability" in card
+    assert card["core_suitability"]["model_family"] == "agrovision_core_suitability_v1"
+    assert "context_prior" in card
+    assert card["context_prior"]["dataset"]["target"] == "dominant_crop"
+    assert "target_note" in card["context_prior"]["dataset"]

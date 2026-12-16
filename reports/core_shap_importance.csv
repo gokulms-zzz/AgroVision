@@ -1,0 +1,46 @@
+feature,mean_abs_shap
+soil_type_red Loamy soil,0.0
+soil_type_brown Loamy soil,0.0
+soil_type_shallow Black Soil,0.00022156972884005454
+soil_type_well-grained deep loamy moist soil,0.00045009744387222326
+soil_type_light Loamy soil,0.0005268260044461695
+soil_type_sandy clay Loamy soil,0.0006054198535900497
+soil_type_salty clay Loamy soil,0.0006482766988166002
+soil_type_Black Soil,0.0007908142456205543
+soil_type_silty Loamy soil,0.0009001895455117209
+soil_type_Sandy soil,0.0009059556334187052
+soil_type_sandy loamy soil,0.0009897862171005646
+soil_type_cotton soil,0.001340243033701555
+soil_type_heavy Black Soil,0.0014527857132376266
+soil_type_medium Black Soil,0.0015972756429631439
+soil_type_deep soil,0.0017470608481803618
+soil_type_black cotton soil,0.0019564810517628617
+soil_type_heavy soil,0.0022296419982362663
+soil_type_light soi,0.0023657055139397615
+soil_type_loamy soil,0.002590418848019574
+soil_type_Alluvial soil,0.003406243135759908
+water_source_rainfed,0.004273808307745401
+soil_type_clay Loamy soil,0.00453182575539108
+soil_type_friable soil,0.005185692177934121
+soil_type_Red soil,0.006612072458609874
+soil_type_rich red Loamy soil,0.006778732811844702
+soil_type_red lateritic Loamy soil,0.006908751736230964
+soil_type_Laterite soil,0.007478102992615565
+soil_type_Sandy soil,0.01039845252128327
+missingindicator_rainfall,0.010402696057744902
+soil_type_Clay soil,0.010638216972036265
+rainfall,0.013820613073233805
+soil_type_well-drained loamy soil,0.017598572731656072
+soil_type_well-drained soil,0.021357784446519673
+season_Zaid,0.022429844648266507
+water_source_irrigated,0.024380173303450527
+soil_type_Loamy soil,0.05093231561206481
+season_Rabi,0.06975215985667887
+P,0.07257462485890817
+ph,0.07389406049069142
+soil_type_sandy Loamy soil,0.07710266014686346
+season_Kharif,0.07793221536924494
+temperature,0.09576549428059881
+K,0.1504150311692179
+N,0.15738374789987253
+humidity,0.2469838687823731

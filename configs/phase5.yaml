@@ -1,0 +1,68 @@
+# Phase 5 configuration: Stage 2 context prior and Stage 3 relative economics.
+#
+# No random row split is permitted in Phase 5.  Stage 2 reports
+# (a) GroupKFold by district_key and (b) a temporal 1997-2010 / 2011-2015
+# split.  The temporal test years are never used for model selection.
+
+seed: 42
+
+paths:
+  context: data/processed/context.parquet
+  context_targets_raw: india_district_crop_dataset_1997_2015.csv
+  econ: data/processed/econ.parquet
+  econ_rows: data/processed/econ_rows.parquet
+  model_card: models/model_card.json
+  context_model: models/context_model.joblib
+  econ_table: models/econ_table.parquet
+  context_metrics_csv: reports/context_metrics.csv
+  context_metrics_json: reports/context_metrics.json
+  context_metrics_md: reports/context_metrics.md
+  econ_metrics_json: reports/econ_metrics.json
+  econ_metrics_md: reports/econ_metrics.md
+
+context:
+  target: dominant_crop
+  group_key: district_key
+  rare_crop_min_rows: 30
+  rare_label: Other
+  cv_folds: 5
+  temporal_train_end: 2010
+  temporal_test_start: 2011
+  models:
+    - lightgbm
+    - random_forest
+    - logistic_regression
+    - soft_voting
+  selection_metric: log_loss
+  selection_protocol: group_kfold_unseen_districts
+  categorical_min_frequency: 1
+  random_forest:
+    n_estimators: 500
+    max_features: sqrt
+    min_samples_leaf: 1
+    class_weight: balanced_subsample
+  lightgbm:
+    n_estimators: 500
+    learning_rate: 0.05
+    num_leaves: 31
+    subsample: 0.9
+    colsample_bytree: 0.8
+  logistic_regression:
+    C: 1.0
+    max_iter: 3000
+
+econ:
+  profit_high_threshold: 66.6666667
+  profit_low_threshold: 33.3333333
+  risk_high_threshold: 66.6666667
+  risk_low_threshold: 33.3333333
+  neutral_percentile: 50.0
+  small_sample_rows: 30
+
+yield_model:
+  enabled: true
+  min_r2: 0.05
+  cv_folds: 5
+  n_estimators: 300
+  learning_rate: 0.05
+  num_leaves: 31

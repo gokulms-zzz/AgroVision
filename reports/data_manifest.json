@@ -1,0 +1,112 @@
+{
+  "generated_at_utc": "2026-12-13T05:27:15+00:00",
+  "alias_rows": 182,
+  "canonical_crops": 97,
+  "review_alias_rows": 17,
+  "core": {
+    "rows": 59200,
+    "by_source": {
+      "B": 57000,
+      "K": 2200
+    },
+    "canonical_crops": 68,
+    "columns": 21,
+    "features": [
+      "N",
+      "P",
+      "K",
+      "ph",
+      "temperature",
+      "humidity",
+      "rainfall"
+    ],
+    "rainfall_null_rows": 57000,
+    "c_excluded": {
+      "rows": 15000,
+      "reason": "C N/P/K are near-constant across crops/states and are not compatible with K/B soil-available nutrients; no defensible conversion was applied."
+    }
+  },
+  "context": {
+    "rows": 34903,
+    "districts": 652,
+    "leakage_columns_dropped": [
+      "dominant_crop",
+      "dominant_share",
+      "dominant_yield",
+      "top3_crops",
+      "crops_share_ge_10pct",
+      "n_crops",
+      "total_area_ha"
+    ]
+  },
+  "econ": {
+    "aggregate_rows": 95,
+    "row_level_rows": 15000,
+    "yield_noncomparable_rows": 162,
+    "groups_with_noncomparable_yield": 1,
+    "groups_relative_only": 94,
+    "groups_review_before_use": 1,
+    "groups_profit_identity_inconsistent": 90,
+    "rows_profit_identity_inconsistent": 591,
+    "max_profit_identity_error_per_ha_rs": 303060.7420000009,
+    "max_profit_identity_error_farm_rs": 623160.6541000009,
+    "crops_absent_from_core": [
+      "arecanut",
+      "black pepper",
+      "cumin",
+      "mustard",
+      "potato",
+      "rubber",
+      "tea"
+    ]
+  },
+  "district_profile": {
+    "rows": 2572,
+    "districts": 652,
+    "seasons": [
+      "Autumn",
+      "Kharif",
+      "Rabi",
+      "Summer",
+      "Whole Year",
+      "Winter"
+    ]
+  },
+  "files": {
+    "core": {
+      "path": "data/processed/core.parquet",
+      "rows": 59200,
+      "columns": 21,
+      "size_bytes": 853434,
+      "sha256": "51a63cdcd8b7f2b2303a040a332161f3ea12a090bb058d3bebe7b45400bc00e7"
+    },
+    "context": {
+      "path": "data/processed/context.parquet",
+      "rows": 34903,
+      "columns": 42,
+      "size_bytes": 1412532,
+      "sha256": "09cac43ef0074e08cc8aa0282389abd21fb56d3e4271298018d5bcf458843300"
+    },
+    "econ": {
+      "path": "data/processed/econ.parquet",
+      "rows": 95,
+      "columns": 39,
+      "size_bytes": 35838,
+      "sha256": "ed9aa24f18024b90f280b0b8463dc027c9c74e00b17344f00d1c574126fca547"
+    },
+    "district_profile": {
+      "path": "data/processed/district_profile.parquet",
+      "rows": 2572,
+      "columns": 45,
+      "size_bytes": 299054,
+      "sha256": "be34d9f62b8a28252b85023c2872b0026516f6746e97eddee01369b31393843e"
+    },
+    "econ_rows": {
+      "path": "data/processed/econ_rows.parquet",
+      "rows": 15000,
+      "columns": 27,
+      "size_bytes": 702275,
+      "sha256": "6f1a25f3d6fc60800190df002d9dfe871366159d71019124d873e060c5308ec4"
+    }
+  }
+}

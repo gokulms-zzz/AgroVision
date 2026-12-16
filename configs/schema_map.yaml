@@ -1,0 +1,354 @@
+# AgroVision Phase 3 data contract.
+#
+# This file is the human-readable source of truth for units, compatibility,
+# leakage exclusions and output grains.  The build script and tests read it.
+# No source is silently merged: incompatible C nutrients stay out of core.
+
+version: 1
+generated_by: scripts/prepare_data.py
+generated_at_utc: null  # filled in reports/data_manifest.json at build time
+
+paths:
+  raw:
+    K: Crop_recommendation.csv
+    B: Crop recommendation dataset.csv
+    C: indian_agriculture_realistic_dataset.csv
+    D: india_district_crop_dataset_1997_2015.csv
+  aliases: configs/crop_aliases.csv
+  processed:
+    core: data/processed/core.parquet
+    context: data/processed/context.parquet
+    econ: data/processed/econ.parquet
+    district_profile: data/processed/district_profile.parquet
+    econ_rows: data/processed/econ_rows.parquet
+  manifest: reports/data_manifest.json
+
+canonical_features:
+  N:
+    unit: kg/ha
+    meaning: plant-available soil nitrogen
+    role: pre-sowing
+  P:
+    unit: kg/ha
+    meaning: plant-available soil phosphorus
+    role: pre-sowing
+  K:
+    unit: kg/ha
+    meaning: plant-available soil potassium
+    role: pre-sowing
+  ph:
+    unit: pH
+    meaning: soil reaction (1:2.5 water)
+    role: pre-sowing
+  temperature:
+    unit: degrees Celsius
+    meaning: crop-season mean air temperature
+    role: pre-sowing/climate
+  humidity:
+    unit: percent
+    meaning: crop-season mean relative humidity
+    role: pre-sowing/climate
+  rainfall:
+    unit: mm per crop season
+    meaning: seasonal rainfall total
+    role: pre-sowing/climate
+
+datasets:
+  K:
+    crop_column: label
+    feature_mapping:
+      N: N
+      P: P
+      K: K
+      ph: ph
+      temperature: temperature
+      humidity: humidity
+      rainfall: rainfall
+    compatible_features: [N, P, K, ph, temperature, humidity, rainfall]
+    notes: "22-crop, 2,200-row balanced Kaggle baseline; crop-varying soil values."
+  B:
+    crop_column: CROPS
+    feature_mapping:
+      N: N
+      P: P
+      K: K
+      ph: SOIL_PH
+      temperature: TEMP
+      humidity: RELATIVE_HUMIDITY
+      rainfall: null
+    compatible_features: [N, P, K, ph, temperature, humidity]
+    missing_features: [rainfall]
+    non_rainfall_columns:
+      WATERREQUIRED: "crop water requirement in mm; never map to rainfall"
+    notes: "57 crops × 1,000 rows, balanced; no state/district/year; no rainfall."
+  C:
+    crop_column: Crop
+    feature_mapping:
+      N: Nitrogen_kg_ha
+      P: Phosphorus_kg_ha
+      K: Potassium_kg_ha
+      ph: Soil_pH
+      temperature: Temperature_C
+      humidity: Humidity_pct
+      rainfall: Rainfall_mm
+    compatible_features: [ph, temperature, humidity, rainfall]
+    incompatible_features: [N, P, K]
+    compatibility:
+      status: incompatible_nutrients
+      decision: exclude_from_core
+      reason: >-
+        C's N/P/K are labelled kg/ha but are nearly constant across crops,
+        states and soil types (N≈240, P≈22, K≈211), unlike K/B's crop-varying
+        soil nutrients. No defensible unit conversion exists; rescaling would
+        invent a physical relationship. C rows are therefore not included in
+        core.parquet. C remains fully used for economics.
+    notes: "15,000 farm-year rows; mixed yield units; synthetic economics."
+  D:
+    role: context
+    crop_column: dominant_crop
+    leakage_columns: &d_leakage
+      - dominant_crop
+      - dominant_share
+      - dominant_yield
+      - top3_crops
+      - crops_share_ge_10pct
+      - n_crops
+      - total_area_ha
+    identifiers:
+      - district_key
+      - Dist_LGD
+      - state
+      - district
+      - crop_year
+      - season
+      - centroid_lat
+      - centroid_lon
+      - elevation_m
+    soil_0_30cm:
+      - soil_ph_h2o_0_30cm
+      - soil_total_n_g_kg_0_30cm
+      - soil_soc_g_kg_0_30cm
+      - soil_cec_cmol_kg_0_30cm
+      - soil_clay_pct_0_30cm
+      - soil_sand_pct_0_30cm
+      - soil_silt_pct_0_30cm
+      - soil_bulk_density_kg_dm3_0_30cm
+      - soil_org_c_density_kg_m3_0_30cm
+      - soil_coarse_frag_pct_0_30cm
+    climate_columns:
+      - temp_mean_c
+      - temp_max_c
+      - temp_min_c
+      - humidity_pct
+      - rainfall_mm
+      - rain_days_proxy_mm_per_day
+      - solar_mj_m2_day
+      - wind_m_s
+      - annual_rainfall_mm
+      - annual_temp_mean_c
+      - annual_humidity_pct
+    notes: "34,903 district-year-season rows; leakage columns are excluded from context and profile."
+
+compatibility:
+  K_B:
+    status: compatible
+    features: [N, P, K, ph, temperature, humidity]
+    missing_in_B: [rainfall]
+    conversions: none
+    notes: "Both use kg/ha soil-available N/P/K; pH, °C and % share scales."
+  K_C:
+    status: incompatible_nutrients
+    incompatible_features: [N, P, K]
+    compatible_features: [ph, temperature, humidity, rainfall]
+    conversions: none
+    decision: exclude_C_from_core
+    notes: "No unit conversion; C's nutrient-generating basis differs from K/B."
+  B_C:
+    status: incompatible_nutrients
+    incompatible_features: [N, P, K]
+    missing_in_B: [rainfall]
+    conversions: none
+    decision: exclude_C_from_core
+    notes: "Same conclusion as K_C; B has no rainfall for rainfall comparison."
+
+core:
+  sources_included: [K, B]
+  sources_excluded: [C]
+  expected_rows: 59200
+  feature_columns: [N, P, K, ph, temperature, humidity, rainfall]
+  identifier_columns: [source, source_row_id]
+  label_columns: [crop, crop_raw, crop_type]
+  metadata_columns:
+    - season
+    - water_requirement_mm
+    - rainfall_available
+    - rainfall_basis
+    - nutrient_basis
+    - harmonisation
+    - soil_type
+    - water_source
+    - crop_duration_days
+  rainfall_policy:
+    K: seasonal_total_mm
+    B: not_reported
+    core_rule: "B rainfall stays null; no imputation or WATERREQUIRED substitution."
+  c_exclusion:
+    rows: 15000
+    reason: "N/P/K incompatible; see datasets.C.compatibility."
+  label_rule: "crop is mandatory and must be a canonical alias name."
+
+context:
+  source: D
+  grain: district_key × crop_year × season
+  leakage_columns_dropped: *d_leakage
+  identifier_columns: [district_key, Dist_LGD, state, district, crop_year, season]
+  geo_columns: [centroid_lat, centroid_lon, elevation_m]
+  feature_columns:
+    - soil_ph_h2o_0_30cm
+    - soil_total_n_g_kg_0_30cm
+    - soil_soc_g_kg_0_30cm
+    - soil_cec_cmol_kg_0_30cm
+    - soil_clay_pct_0_30cm
+    - soil_sand_pct_0_30cm
+    - soil_silt_pct_0_30cm
+    - soil_bulk_density_kg_dm3_0_30cm
+    - soil_org_c_density_kg_m3_0_30cm
+    - soil_coarse_frag_pct_0_30cm
+    - temp_mean_c
+    - temp_max_c
+    - temp_min_c
+    - humidity_pct
+    - rainfall_mm
+    - rain_days_proxy_mm_per_day
+    - solar_mj_m2_day
+    - wind_m_s
+    - annual_rainfall_mm
+    - annual_temp_mean_c
+    - annual_humidity_pct
+  rule: "Never join dominant_crop/dominant_share/dominant_yield/top3/area into a feature frame."
+
+econ:
+  source: C
+  group_by: [crop, state, season]
+  grain: crop × state × season
+  yield_conversions:
+    tonnes/ha:
+      factor: 1.0
+      canonical_unit: t/ha
+      comparable: true
+    kg/ha:
+      factor: 0.001
+      canonical_unit: t/ha
+      comparable: true
+    nuts/ha:
+      factor: null
+      canonical_unit: null
+      comparable: false
+      rule: "Keep raw yield; yield_t_ha is null and the row/group is flagged non-comparable."
+  profit:
+    profit_per_ha: "Profit_Rs / Farm_Size_ha"
+    revenue_per_ha: "Revenue_Rs / Farm_Size_ha"
+    total_cost_per_ha: "Total_Cost_Rs / Farm_Size_ha"
+    identity_farm: "Revenue_Rs - Total_Cost_Rs - Profit_Rs"
+    identity_per_ha: "identity_farm / Farm_Size_ha"
+    identity_tolerance_rs: 1.0
+    identity_unit: "INR at farm level for the consistency flag; INR per hectare in the trace"
+    caveat: >-
+      C's median profit margin is ~99.6%, Profit_Rs is inconsistent with
+      Revenue_Rs - Total_Cost_Rs for some rows, and implied price units are
+      ambiguous. Absolute profit is retained and percentile-ranked for relative
+      comparison only, never as a bankable return. The row-level trace keeps both
+      the farm-level and per-hectare identity error and a consistent/inconsistent
+      flag; no value is silently rewritten.
+  group_fields:
+    - source
+    - n_rows
+    - n_yield_comparable
+    - n_noncomparable_yield
+    - n_districts
+    - n_crop_years
+    - yield_units
+  aggregates:
+    - median_yield_t_ha
+    - median_profit_per_ha
+    - median_revenue_per_ha
+    - median_total_cost_per_ha
+    - median_profit_margin_pct
+    - median_risk_score
+    - yield_pct_rank
+    - profit_pct_rank
+    - risk_pct_rank
+    - yield_pct_rank_within_crop
+    - profit_pct_rank_within_crop
+    - risk_pct_rank_within_crop
+    - yield_pct_rank_within_state_season
+    - profit_pct_rank_within_state_season
+    - risk_pct_rank_within_state_season
+    - risk_safety_pct
+    - risk_safety_pct_within_state_season
+  quality_flags:
+    - yield_comparable
+    - small_sample
+    - yield_unit_mixed
+    - profit_identity_consistent
+    - n_profit_identity_inconsistent
+    - max_profit_identity_error_farm_rs
+    - max_profit_identity_error_per_ha_rs
+    - economics_quality
+    - profit_interpretation
+    - profit_comparable_across_crops
+  row_level_trace: data/processed/econ_rows.parquet
+
+district_profile:
+  source: D
+  group_by: [district_key, season]
+  soil_aggregation: mean of district-constant 0–30 cm soil values
+  climate_aggregation: median across 1997–2015 rows for that district/season
+  geo_columns: [lat, lon, elevation_m]
+  climate_columns:
+    - temperature
+    - temp_max
+    - temp_min
+    - humidity
+    - rainfall
+    - rain_days_proxy
+    - solar_mj_m2_day
+    - wind_m_s
+    - annual_rainfall_mm
+    - annual_temp_mean_c
+    - annual_humidity_pct
+  input_autofill:
+    ph: soil_ph_h2o_0_30cm
+    temperature: climate median
+    humidity: climate median
+    rainfall: climate median
+    N: "N_prior = K+B pooled median; D has only total N, not plant-available N"
+    P: "P_prior = K+B pooled median; D has no P measurement"
+    K: "K_prior = K+B pooled median; D has no K measurement"
+  caveat: >-
+    N/P/K priors are a safe fallback for the UI, not district soil tests.
+    Replace them with a soil test or crop-specific recommendation when available.
+
+coverage:
+  core_sources: [K, B]
+  econ_source: C
+  rule: >-
+    econ.parquet may contain canonical crops that are absent from the K+B
+    suitability core. They are retained as relative-economics rows and listed
+    in reports/audit_cross_dataset.md. No C row is copied into core and no crop
+    name is renamed to force an overlap.
+
+aliases:
+  path: configs/crop_aliases.csv
+  required_columns: [canonical_name, source_dataset, source_name, crop_type]
+  optional_columns: [review_needed, notes]
+  rule: "Every raw crop token in K/B/C/D, including D top3/share tokens, must have one canonical row per source_dataset."
+
+audits:
+  reports:
+    - reports/audit_K.md
+    - reports/audit_B.md
+    - reports/audit_C.md
+    - reports/audit_D.md
+    - reports/audit_cross_dataset.md
+  manifest: reports/data_manifest.json

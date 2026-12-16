@@ -1,0 +1,150 @@
+{
+  "generated_at_utc": "2026-12-14T14:17:24+00:00",
+  "table": {
+    "path": "models/econ_table.parquet",
+    "size_mb": 0.01,
+    "summary": {
+      "rows": 122,
+      "crops": 27,
+      "states": 16,
+      "seasons": [
+        "Kharif",
+        "Perennial",
+        "Rabi",
+        "Year-round"
+      ],
+      "state_season_rows": 95,
+      "all_india_rows": 27,
+      "single_crop_groups": 10,
+      "small_sample_rows": 0,
+      "profit_band_counts": {
+        "Low": 27,
+        "Medium": 28,
+        "High": 67
+      },
+      "risk_band_counts": {
+        "Low": 27,
+        "Medium": 28,
+        "High": 67
+      },
+      "percentile_range": [
+        8.333333333333332,
+        100.0
+      ]
+    },
+    "percentiles": {
+      "profit": "within state+season; all-India fallback ranks season medians",
+      "risk": "within state+season; higher means riskier",
+      "range": [
+        0.0,
+        100.0
+      ]
+    },
+    "bands": {
+      "profit": {
+        "High": ">= 66.6667",
+        "Medium": "between thresholds",
+        "Low": "<= 33.3333"
+      },
+      "risk": {
+        "High": ">= 66.6667",
+        "Medium": "between thresholds",
+        "Low": "<= 33.3333"
+      },
+      "labels": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    },
+    "fallback_order": [
+      "state_season",
+      "all_india_crop_season",
+      "neutral_0.5_no_data"
+    ],
+    "neutral_percentile": 50.0,
+    "relative_only": true
+  },
+  "yield_model": {
+    "status": "dropped_weak_signal",
+    "reason": "out-of-fold R2 0.0450 does not clear the pre-registered 0.05 gate",
+    "target": "yield z-score within crop",
+    "group_key": "district",
+    "cv_folds": 5,
+    "training_rows": 14838,
+    "crops": 26,
+    "districts": 81,
+    "seconds": 4.103,
+    "metrics": {
+      "mae_z": 0.7865349611389909,
+      "r2": 0.045043058307407846,
+      "rmse_z": 0.9763624383508515,
+      "baseline_mae_z": 0.8061378783665504,
+      "raw_mae_t_ha": 1.5408139299537575,
+      "mae_improvement_vs_crop_mean": 0.01960291722755947
+    },
+    "per_fold": [
+      {
+        "fold": 1,
+        "train_rows": 11899,
+        "test_rows": 2939,
+        "train_districts": 65,
+        "test_districts": 16,
+        "mae_z": 0.7851258191518892,
+        "r2": 0.04309854068342234
+      },
+      {
+        "fold": 2,
+        "train_rows": 11894,
+        "test_rows": 2944,
+        "train_districts": 65,
+        "test_districts": 16,
+        "mae_z": 0.7721019794319083,
+        "r2": 0.043338700085988835
+      },
+      {
+        "fold": 3,
+        "train_rows": 11893,
+        "test_rows": 2945,
+        "train_districts": 65,
+        "test_districts": 16,
+        "mae_z": 0.794619285465115,
+        "r2": 0.05208566855800334
+      },
+      {
+        "fold": 4,
+        "train_rows": 11894,
+        "test_rows": 2944,
+        "train_districts": 65,
+        "test_districts": 16,
+        "mae_z": 0.7865205036484626,
+        "r2": 0.04207527203379546
+      },
+      {
+        "fold": 5,
+        "train_rows": 11772,
+        "test_rows": 3066,
+        "train_districts": 64,
+        "test_districts": 17,
+        "mae_z": 0.7939930153325407,
+        "r2": 0.043418038041667995
+      }
+    ],
+    "artifact": null,
+    "gate_min_r2": 0.05
+  },
+  "output_policy": {
+    "absolute_currency_exported": false,
+    "user_facing_field": "Indicative profit: High/Medium/Low",
+    "risk_field": "Indicative risk: Low/Medium/High",
+    "note": "No rupee, revenue, cost or margin value is stored in the table, returned by the lookup API, or written to these reports."
+  },
+  "honesty_note": "Stage 3 is a relative-economics layer, not a farm budget. C is synthetic: median profit margins are about 99.6%, implied price units are ambiguous, and some profit identities are inconsistent. The table therefore stores only percentile ranks, sample counts and High/Medium/Low bands; it never stores or returns absolute rupee profit, revenue, cost or margin. Percentiles compare crops within the same state+season. Missing state rows fall back to all-India crop+season ranks, then to a neutral 0.5 percentile explicitly flagged no_data; the neutral value is a placeholder, not an estimate. A single-crop state+season group has no within-group comparison and is flagged. The optional yield regressor uses GroupKFold by district on yield z-scored within crop; it is reported with MAE and R2 and is dropped if its R2 does not clear the pre-registered gate. These outputs are not a recommendation to plant a crop and must not be presented as bankable returns or price forecasts.",
+  "library_versions": {
+    "python": "3.13.14",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  }
+}

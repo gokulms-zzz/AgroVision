@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="soilBanner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a120e"/>
+      <stop offset="100%" stop-color="#070908"/>
+    </linearGradient>
+    <radialGradient id="soilGlow" cx="30%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#d9b46a" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#b5793f" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#070908" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soilGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.05 0"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="420" fill="url(#soilBanner)"/>
+  <circle cx="380" cy="170" r="340" fill="url(#soilGlow)"/>
+  <!-- topographic contour lines -->
+  <g stroke="#c28352" stroke-width="1" fill="none" opacity="0.35">
+    <path d="M0 180 Q640 140 1280 180"/>
+    <path d="M0 260 Q640 220 1280 260"/>
+    <path d="M0 340 Q640 300 1280 340"/>
+    <path d="M0 100 Q640 60 1280 100"/>
+  </g>
+  <!-- soil cross-section layers -->
+  <path d="M0 380 Q640 330 1280 380 L1280 420 L0 420 Z" fill="#1a1410"/>
+  <path d="M0 420 Q640 390 1280 420 L1280 420 L0 420 Z" fill="#0f0a08"/>
+  <!-- stylized root network -->
+  <g stroke="#d9b46a" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5">
+    <path d="M200 380 Q180 340 150 300 Q130 260 120 220"/>
+    <path d="M340 380 Q320 350 300 310 Q280 270 270 230"/>
+    <path d="M480 380 Q460 350 440 310 Q420 270 410 230"/>
+    <path d="M620 380 Q600 350 580 310 Q560 270 550 230"/>
+    <path d="M760 380 Q740 350 720 310 Q700 270 690 230"/>
+    <path d="M900 380 Q880 350 860 310 Q840 270 830 230"/>
+    <path d="M1040 380 Q1020 350 1000 310 Q980 270 970 230"/>
+    <path d="M1180 380 Q1160 350 1140 310 Q1120 270 1110 230"/>
+  </g>
+  <rect width="1280" height="420" fill="url(#soilGrain)"/>
+</svg>

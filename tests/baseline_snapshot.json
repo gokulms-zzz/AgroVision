@@ -1,0 +1,146 @@
+{
+  "source": "app.py + Crop_recommendation.csv",
+  "random_state": 42,
+  "test_size": 0.2,
+  "best_k": 1,
+  "training_rows": 1760,
+  "testing_rows": 440,
+  "test_accuracies": {
+    "Decision Tree": 0.97954545,
+    "KNN": 0.97954545,
+    "SVM": 0.98409091,
+    "Random Forest": 0.99545455
+  },
+  "samples": [
+    {
+      "name": "rice_typical",
+      "input": {
+        "N": 90.0,
+        "P": 42.0,
+        "K": 43.0,
+        "temperature": 20.879744,
+        "humidity": 82.002744,
+        "ph": 6.502985,
+        "rainfall": 202.935536
+      },
+      "top3": [
+        {
+          "crop": "rice",
+          "probability": 0.9
+        },
+        {
+          "crop": "jute",
+          "probability": 0.1
+        },
+        {
+          "crop": "pomegranate",
+          "probability": 0.0
+        }
+      ]
+    },
+    {
+      "name": "maize_typical",
+      "input": {
+        "N": 71.0,
+        "P": 54.0,
+        "K": 16.0,
+        "temperature": 22.6136,
+        "humidity": 63.690706,
+        "ph": 5.749914,
+        "rainfall": 87.759539
+      },
+      "top3": [
+        {
+          "crop": "maize",
+          "probability": 0.99
+        },
+        {
+          "crop": "mothbeans",
+          "probability": 0.01
+        },
+        {
+          "crop": "pomegranate",
+          "probability": 0.0
+        }
+      ]
+    },
+    {
+      "name": "chickpea_typical",
+      "input": {
+        "N": 40.0,
+        "P": 72.0,
+        "K": 77.0,
+        "temperature": 17.024985,
+        "humidity": 16.988612,
+        "ph": 7.485996,
+        "rainfall": 88.551231
+      },
+      "top3": [
+        {
+          "crop": "chickpea",
+          "probability": 1.0
+        },
+        {
+          "crop": "watermelon",
+          "probability": 0.0
+        },
+        {
+          "crop": "pomegranate",
+          "probability": 0.0
+        }
+      ]
+    },
+    {
+      "name": "coffee_typical",
+      "input": {
+        "N": 91.0,
+        "P": 21.0,
+        "K": 26.0,
+        "temperature": 26.33378,
+        "humidity": 57.3647,
+        "ph": 7.261314,
+        "rainfall": 191.654941
+      },
+      "top3": [
+        {
+          "crop": "coffee",
+          "probability": 1.0
+        },
+        {
+          "crop": "watermelon",
+          "probability": 0.0
+        },
+        {
+          "crop": "pomegranate",
+          "probability": 0.0
+        }
+      ]
+    },
+    {
+      "name": "apple_typical",
+      "input": {
+        "N": 24.0,
+        "P": 128.0,
+        "K": 196.0,
+        "temperature": 22.750888,
+        "humidity": 90.694892,
+        "ph": 5.521467,
+        "rainfall": 110.431786
+      },
+      "top3": [
+        {
+          "crop": "apple",
+          "probability": 1.0
+        },
+        {
+          "crop": "watermelon",
+          "probability": 0.0
+        },
+        {
+          "crop": "pomegranate",
+          "probability": 0.0
+        }
+      ]
+    }
+  ]
+}

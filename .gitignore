@@ -1,0 +1,59 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Virtual environments ---
+.venv/
+.venv-*/
+venv/
+env/
+
+# --- Streamlit secrets (never commit) ---
+.streamlit/secrets.toml
+
+# --- Model artifacts ---
+# Git cannot express "only files larger than 50 MB". Saved model binaries are
+# therefore ignored by default; force-add a small artifact only when deliberate.
+models/*.joblib
+models/*.pkl
+models/*.h5
+models/*.onnx
+# Phase 4 deliberately commits the two small core-suitability artifacts.
+!models/core_best_single.joblib
+!models/core_best_ensemble.joblib
+# Phase 5 Stage 2's selected soft-voting bundle is ~256 MB, so it stays a
+# generated local artifact and is reproduced by scripts/train_phase5.py. The
+# optional Stage 3 yield artifact is small and committed only when its gate passes.
+!models/econ_yield_model.joblib
+
+# --- Generated data ---
+# Keep the deterministic Phase 3 processed tables under version control;
+# ignore any ad-hoc exports in the same folder.
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/*.parquet
+
+# --- Phase 4 training scratch ---
+reports/optuna_core.db
+reports/optuna_core.db-*
+reports/phase4_train.log
+
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# ffmpeg dev tools (not needed at runtime, too large for GitHub)
+ffmpeg/
+ffmpeg.7z
+ffmpeg.zip

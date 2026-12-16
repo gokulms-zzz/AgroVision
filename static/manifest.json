@@ -1,0 +1,45 @@
+{
+  "name": "AgroVision",
+  "short_name": "AgroVision",
+  "description": "Smart Crop Advisor — soil and climate based crop recommendations.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070908",
+  "theme_color": "#070908",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/app/static/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/app/static/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/app/static/editorial_field_hero.webp",
+      "sizes": "720x1280",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "AgroVision home screen"
+    },
+    {
+      "src": "/app/static/editorial_field_hero.webp",
+      "sizes": "1280x720",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "AgroVision desktop"
+    }
+  ],
+  "categories": ["agriculture", "productivity", "weather"],
+  "iarc_rating_id": "0"
+}

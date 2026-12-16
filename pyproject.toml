@@ -1,0 +1,14 @@
+[project]
+name = "agrovision"
+version = "1.0.0"
+description = "Premium cinematic crop-recommendation dashboard (Streamlit)."
+requires-python = ">=3.12"
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# Real, objective issues only — safe to enable on an existing codebase without
+# triggering a wave of pre-existing style noise.
+select = ["E", "F"]
+ignore = ["E501"]

@@ -1,0 +1,42 @@
+[server]
+enableStaticServing = true
+
+[theme]
+base = "dark"
+primaryColor = "#D9B46A"
+backgroundColor = "#070908"
+secondaryBackgroundColor = "#111613"
+textColor = "#F4EFE6"
+font = "sans serif"
+baseRadius = "0.75rem"
+showWidgetBorder = true
+chartCategoricalColors = [
+  "#D9B46A",
+  "#7FC29B",
+  "#C28352",
+  "#EAD098",
+  "#4F9C73",
+  "#D49B62",
+  "#9BD8B4",
+  "#A97246",
+  "#CEC6B6",
+  "#5E9F79",
+]
+chartSequentialColors = [
+  "#EAD098",
+  "#D9B46A",
+  "#C2A25E",
+  "#A98F53",
+  "#8F7B47",
+  "#75673C",
+  "#5B5331",
+  "#423F26",
+  "#2A2B1C",
+  "#141812",
+]
+
+[theme.sidebar]
+backgroundColor = "#050706"
+secondaryBackgroundColor = "#111613"
+textColor = "#F4EFE6"
+primaryColor = "#D9B46A"

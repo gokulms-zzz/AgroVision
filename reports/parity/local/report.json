@@ -1,0 +1,335 @@
+{
+  "label": "local",
+  "base_url": "http://127.0.0.1:8501",
+  "generated_at_utc": "2026-12-16T08:59:16+00:00",
+  "client": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14"
+  },
+  "viewports": {},
+  "console_errors": [
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "Unrecognized feature: 'ambient-light-sensor'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "Unrecognized feature: 'battery'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "Unrecognized feature: 'document-domain'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "Unrecognized feature: 'layout-animations'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "Unrecognized feature: 'legacy-image-formats'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "Unrecognized feature: 'oversized-images'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "Unrecognized feature: 'vr'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "Unrecognized feature: 'wake-lock'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'http://127.0.0.1:8501/component/voice.agrovision_voice_assistant/index.html?streamlitUrl=http%3A%2F%2F127.0.0.1%3A8501%2F', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'http://127.0.0.1:8501/component/voice.agrovision_voice_assistant/index.html?streamlitUrl=http%3A%2F%2F127.0.0.1%3A8501%2F', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "1440x900",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "Unrecognized feature: 'ambient-light-sensor'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "Unrecognized feature: 'battery'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "Unrecognized feature: 'document-domain'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "Unrecognized feature: 'layout-animations'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "Unrecognized feature: 'legacy-image-formats'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "Unrecognized feature: 'oversized-images'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "Unrecognized feature: 'vr'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "Unrecognized feature: 'wake-lock'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'http://127.0.0.1:8501/component/voice.agrovision_voice_assistant/index.html?streamlitUrl=http%3A%2F%2F127.0.0.1%3A8501%2F', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'http://127.0.0.1:8501/component/voice.agrovision_voice_assistant/index.html?streamlitUrl=http%3A%2F%2F127.0.0.1%3A8501%2F', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "768x1024",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "Unrecognized feature: 'ambient-light-sensor'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "Unrecognized feature: 'battery'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "Unrecognized feature: 'document-domain'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "Unrecognized feature: 'layout-animations'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "Unrecognized feature: 'legacy-image-formats'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "Unrecognized feature: 'oversized-images'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "Unrecognized feature: 'vr'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "Unrecognized feature: 'wake-lock'.",
+      "location": "{'url': 'http://127.0.0.1:8501/static/js/react-dom.BDXZ-XiQ.js', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'http://127.0.0.1:8501/component/voice.agrovision_voice_assistant/index.html?streamlitUrl=http%3A%2F%2F127.0.0.1%3A8501%2F', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'http://127.0.0.1:8501/component/voice.agrovision_voice_assistant/index.html?streamlitUrl=http%3A%2F%2F127.0.0.1%3A8501%2F', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    },
+    {
+      "viewport": "390x844",
+      "type": "warning",
+      "text": "An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing.",
+      "location": "{'url': 'about:srcdoc', 'line': 0, 'column': 0, 'lineNumber': 0, 'columnNumber': 0}"
+    }
+  ],
+  "page_errors": [],
+  "failed_requests": [],
+  "bad_responses": [],
+  "overflow": [],
+  "screenshots": [
+    "1440x900/en_1_crop_recommendation.png",
+    "1440x900/en_2_model_insights.png",
+    "1440x900/en_3_about_the_project.png",
+    "1440x900/te_1_crop_recommendation.png",
+    "1440x900/te_2_model_insights.png",
+    "1440x900/te_3_about_the_project.png",
+    "1440x900/ta_1_crop_recommendation.png",
+    "1440x900/ta_2_model_insights.png",
+    "1440x900/ta_3_about_the_project.png",
+    "1440x900/hi_1_crop_recommendation.png",
+    "1440x900/hi_2_model_insights.png",
+    "1440x900/hi_3_about_the_project.png",
+    "1440x900/kn_1_crop_recommendation.png",
+    "1440x900/kn_2_model_insights.png",
+    "1440x900/kn_3_about_the_project.png",
+    "768x1024/en_1_crop_recommendation.png",
+    "768x1024/en_2_model_insights.png",
+    "768x1024/en_3_about_the_project.png",
+    "768x1024/te_1_crop_recommendation.png",
+    "768x1024/te_2_model_insights.png",
+    "768x1024/te_3_about_the_project.png",
+    "768x1024/ta_1_crop_recommendation.png",
+    "768x1024/ta_2_model_insights.png",
+    "768x1024/ta_3_about_the_project.png",
+    "768x1024/hi_1_crop_recommendation.png",
+    "768x1024/hi_2_model_insights.png",
+    "768x1024/hi_3_about_the_project.png",
+    "768x1024/kn_1_crop_recommendation.png",
+    "768x1024/kn_2_model_insights.png",
+    "768x1024/kn_3_about_the_project.png",
+    "390x844/en_1_crop_recommendation.png",
+    "390x844/en_2_model_insights.png",
+    "390x844/en_3_about_the_project.png",
+    "390x844/te_1_crop_recommendation.png",
+    "390x844/te_2_model_insights.png",
+    "390x844/te_3_about_the_project.png",
+    "390x844/ta_1_crop_recommendation.png",
+    "390x844/ta_2_model_insights.png",
+    "390x844/ta_3_about_the_project.png",
+    "390x844/hi_1_crop_recommendation.png",
+    "390x844/hi_2_model_insights.png",
+    "390x844/hi_3_about_the_project.png",
+    "390x844/kn_1_crop_recommendation.png",
+    "390x844/kn_2_model_insights.png",
+    "390x844/kn_3_about_the_project.png"
+  ],
+  "problems": [],
+  "duration_seconds": 84.9
+}

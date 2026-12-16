@@ -1,0 +1,1252 @@
+{
+  "generated_at_utc": "2026-12-14T16:33:21+00:00",
+  "protocol": {
+    "validation_years": [
+      2009,
+      2010
+    ],
+    "validation_context_train_end": 2008,
+    "test_years": [
+      2011,
+      2015
+    ],
+    "test_context_train_end": 2010,
+    "random_row_split_used": false,
+    "objective": "top3_hit_rate",
+    "w_core_min": 0.4,
+    "w_context_min": 0.1,
+    "w_econ_min": 0.1,
+    "grid_size": 210
+  },
+  "selected": {
+    "weights": {
+      "core": 0.4,
+      "context": 0.5,
+      "econ": 0.1
+    },
+    "lambda_risk": 0.5,
+    "validation": {
+      "top1": 0.68629,
+      "top3": 0.859236,
+      "mrr": 0.779544,
+      "coverage": 0.991627,
+      "rows": 3822,
+      "other_excluded": 20,
+      "true_filtered": 32
+    }
+  },
+  "ablation_2011_2015": {
+    "core_only": {
+      "weights": {
+        "core": 1.0,
+        "context": 0.0,
+        "econ": 0.0
+      },
+      "lambda_risk": 0.5,
+      "rows": 7104,
+      "other_excluded": 69,
+      "top1": 0.221706,
+      "top3": 0.364302,
+      "mrr": 0.344308,
+      "coverage": 0.999296,
+      "true_filtered": 5
+    },
+    "context_only": {
+      "weights": {
+        "core": 0.0,
+        "context": 1.0,
+        "econ": 0.0
+      },
+      "lambda_risk": 0.5,
+      "rows": 7104,
+      "other_excluded": 69,
+      "top1": 0.759994,
+      "top3": 0.917652,
+      "mrr": 0.840997,
+      "coverage": 0.999296,
+      "true_filtered": 5
+    },
+    "core_plus_context": {
+      "weights": {
+        "core": 0.4444444444444445,
+        "context": 0.5555555555555556,
+        "econ": 0.0
+      },
+      "lambda_risk": 0.5,
+      "rows": 7104,
+      "other_excluded": 69,
+      "top1": 0.687078,
+      "top3": 0.867117,
+      "mrr": 0.785266,
+      "coverage": 0.999296,
+      "true_filtered": 5
+    },
+    "core_plus_context_plus_econ": {
+      "weights": {
+        "core": 0.4,
+        "context": 0.5,
+        "econ": 0.1
+      },
+      "lambda_risk": 0.5,
+      "rows": 7104,
+      "other_excluded": 69,
+      "top1": 0.685107,
+      "top3": 0.865146,
+      "mrr": 0.783771,
+      "coverage": 0.999296,
+      "true_filtered": 5
+    }
+  },
+  "context_models": {
+    "validation": {
+      "path": "models/_fusion_context_temporal_2008.joblib",
+      "loaded_from_cache": true,
+      "training_rows": 23888
+    },
+    "test": {
+      "path": "models/_fusion_context_temporal_2010.joblib",
+      "loaded_from_cache": true,
+      "training_rows": 27730
+    }
+  },
+  "partial_inputs": [
+    {
+      "name": "Location + season only",
+      "description": "No soil, climate or nutrient inputs supplied.",
+      "inputs": {
+        "state": "Punjab",
+        "district": "Ludhiana",
+        "season": "Rabi"
+      },
+      "digest": {
+        "top3": [
+          {
+            "crop": "wheat",
+            "score": 0.696899,
+            "confidence": "High",
+            "limited_data": [],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Medium"
+          },
+          {
+            "crop": "peas",
+            "score": 0.179327,
+            "confidence": "Low",
+            "limited_data": [
+              "context",
+              "econ"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Medium"
+          },
+          {
+            "crop": "radish",
+            "score": 0.123306,
+            "confidence": "Low",
+            "limited_data": [
+              "context",
+              "econ"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Medium"
+          }
+        ],
+        "top1": "wheat",
+        "assumed_count": 9,
+        "assumed_inputs": [
+          {
+            "field": "N",
+            "value": 79.9,
+            "source": "district_season_profile",
+            "note": "Filled from district_profile.parquet; N/P/K are pooled priors, not a district soil test."
+          },
+          {
+            "field": "P",
+            "value": 47.7,
+            "source": "district_season_profile",
+            "note": "Filled from district_profile.parquet; N/P/K are pooled priors, not a district soil test."
+          },
+          {
+            "field": "K",
+            "value": 49.9,
+            "source": "district_season_profile",
+            "note": "Filled from district_profile.parquet; N/P/K are pooled priors, not a district soil test."
+          },
+          {
+            "field": "ph",
+            "value": 7.7975,
+            "source": "district_season_profile",
+            "note": "Filled from district_profile.parquet."
+          },
+          {
+            "field": "temperature",
+            "value": 17.268,
+            "source": "district_season_profile",
+            "note": "Filled from district_profile.parquet."
+          },
+          {
+            "field": "humidity",
+            "value": 40.357,
+            "source": "district_season_profile",
+            "note": "Filled from district_profile.parquet."
+          },
+          {
+            "field": "rainfall",
+            "value": 63.225,
+            "source": "district_season_profile",
+            "note": "Filled from district_profile.parquet."
+          },
+          {
+            "field": "soil_type",
+            "value": "Loamy soil",
+            "source": "district_profile_texture",
+            "note": "Derived from profile clay/sand texture; a field soil test would be more reliable."
+          },
+          {
+            "field": "water_source",
+            "value": "irrigated",
+            "source": "district_profile_rainfall_rule",
+            "note": "Inferred from profile rainfall because irrigation source is not recorded in the district profile."
+          }
+        ],
+        "resolved": {
+          "state": "PUNJAB",
+          "district": "Ludhiana",
+          "district_key": "03_041",
+          "season": "Rabi",
+          "profile_level": "district_season_profile",
+          "profile_rows": 3
+        }
+      }
+    },
+    {
+      "name": "NPK + pH only",
+      "description": "No location, season or climate supplied.",
+      "inputs": {
+        "N": 90.0,
+        "P": 42.0,
+        "K": 43.0,
+        "ph": 6.5
+      },
+      "digest": {
+        "top3": [
+          {
+            "crop": "rice",
+            "score": 0.793726,
+            "confidence": "Medium",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "maize",
+            "score": 0.090605,
+            "confidence": "Low",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "Low",
+            "indicative_risk": "Medium"
+          },
+          {
+            "crop": "pigeonpea",
+            "score": 0.080775,
+            "confidence": "Low",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Low"
+          }
+        ],
+        "top1": "rice",
+        "assumed_count": 6,
+        "assumed_inputs": [
+          {
+            "field": "temperature",
+            "value": 27.4,
+            "source": "national_season_median",
+            "note": "Filled from district_profile.parquet."
+          },
+          {
+            "field": "humidity",
+            "value": 75.806,
+            "source": "national_season_median",
+            "note": "Filled from district_profile.parquet."
+          },
+          {
+            "field": "rainfall",
+            "value": 844.96,
+            "source": "national_season_median",
+            "note": "Filled from district_profile.parquet."
+          },
+          {
+            "field": "soil_type",
+            "value": "Loamy soil",
+            "source": "district_profile_texture",
+            "note": "Derived from profile clay/sand texture; a field soil test would be more reliable."
+          },
+          {
+            "field": "water_source",
+            "value": "rainfed",
+            "source": "district_profile_rainfall_rule",
+            "note": "Inferred from profile rainfall because irrigation source is not recorded in the district profile."
+          },
+          {
+            "field": "season",
+            "value": "Kharif",
+            "source": "national_season_mode",
+            "note": "Inferred from district/state season frequencies in D."
+          }
+        ],
+        "resolved": {
+          "state": null,
+          "district": null,
+          "district_key": null,
+          "season": "Kharif",
+          "profile_level": "national_season_median",
+          "profile_rows": 2572
+        }
+      }
+    },
+    {
+      "name": "Climate only",
+      "description": "No nutrients, pH, location or season supplied.",
+      "inputs": {
+        "temperature": 28.0,
+        "humidity": 80.0,
+        "rainfall": 180.0
+      },
+      "digest": {
+        "top3": [
+          {
+            "crop": "rice",
+            "score": 0.69048,
+            "confidence": "Medium",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "jute",
+            "score": 0.130144,
+            "confidence": "Medium",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "High",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "sorghum",
+            "score": 0.097717,
+            "confidence": "Low",
+            "limited_data": [
+              "econ"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Medium"
+          }
+        ],
+        "top1": "rice",
+        "assumed_count": 7,
+        "assumed_inputs": [
+          {
+            "field": "N",
+            "value": 79.9,
+            "source": "national_season_median",
+            "note": "Filled from district_profile.parquet; N/P/K are pooled priors, not a district soil test."
+          },
+          {
+            "field": "P",
+            "value": 47.7,
+            "source": "national_season_median",
+            "note": "Filled from district_profile.parquet; N/P/K are pooled priors, not a district soil test."
+          },
+          {
+            "field": "K",
+            "value": 49.9,
+            "source": "national_season_median",
+            "note": "Filled from district_profile.parquet; N/P/K are pooled priors, not a district soil test."
+          },
+          {
+            "field": "ph",
+            "value": 6.9447,
+            "source": "national_season_median",
+            "note": "Filled from district_profile.parquet."
+          },
+          {
+            "field": "soil_type",
+            "value": "Loamy soil",
+            "source": "district_profile_texture",
+            "note": "Derived from profile clay/sand texture; a field soil test would be more reliable."
+          },
+          {
+            "field": "water_source",
+            "value": "rainfed",
+            "source": "district_profile_rainfall_rule",
+            "note": "Inferred from profile rainfall because irrigation source is not recorded in the district profile."
+          },
+          {
+            "field": "season",
+            "value": "Kharif",
+            "source": "national_season_mode",
+            "note": "Inferred from district/state season frequencies in D."
+          }
+        ],
+        "resolved": {
+          "state": null,
+          "district": null,
+          "district_key": null,
+          "season": "Kharif",
+          "profile_level": "national_season_median",
+          "profile_rows": 2572
+        }
+      }
+    },
+    {
+      "name": "Location + soil only",
+      "description": "Soil type supplied; nutrients, pH and climate filled.",
+      "inputs": {
+        "state": "Maharashtra",
+        "district": "Akola",
+        "season": "Kharif",
+        "soil_type": "Black Soil"
+      },
+      "digest": {
+        "top3": [
+          {
+            "crop": "jute",
+            "score": 0.395386,
+            "confidence": "Medium",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "High",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "rice",
+            "score": 0.263797,
+            "confidence": "Medium",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "castor",
+            "score": 0.235989,
+            "confidence": "Medium",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "High",
+            "indicative_risk": "Low"
+          }
+        ],
+        "top1": "jute",
+        "assumed_count": 8,
+        "assumed_inputs": [
+          {
+            "field": "N",
+            "value": 79.9,
+            "source": "district_season_profile",
+            "note": "Filled from district_profile.parquet; N/P/K are pooled priors, not a district soil test."
+          },
+          {
+            "field": "P",
+            "value": 47.7,
+            "source": "district_season_profile",
+            "note": "Filled from district_profile.parquet; N/P/K are pooled priors, not a district soil test."
+          },
+          {
+            "field": "K",
+            "value": 49.9,
+            "source": "district_season_profile",
+            "note": "Filled from district_profile.parquet; N/P/K are pooled priors, not a district soil test."
+          },
+          {
+            "field": "ph",
+            "value": 7.3537,
+            "source": "district_season_profile",
+            "note": "Filled from district_profile.parquet."
+          },
+          {
+            "field": "temperature",
+            "value": 26.819,
+            "source": "district_season_profile",
+            "note": "Filled from district_profile.parquet."
+          },
+          {
+            "field": "humidity",
+            "value": 76.35,
+            "source": "district_season_profile",
+            "note": "Filled from district_profile.parquet."
+          },
+          {
+            "field": "rainfall",
+            "value": 813.42,
+            "source": "district_season_profile",
+            "note": "Filled from district_profile.parquet."
+          },
+          {
+            "field": "water_source",
+            "value": "rainfed",
+            "source": "district_profile_rainfall_rule",
+            "note": "Inferred from profile rainfall because irrigation source is not recorded in the district profile."
+          }
+        ],
+        "resolved": {
+          "state": "MAHARASHTRA",
+          "district": "Akola",
+          "district_key": "27_501",
+          "season": "Kharif",
+          "profile_level": "district_season_profile",
+          "profile_rows": 4
+        }
+      }
+    },
+    {
+      "name": "Full explicit input",
+      "description": "All seven numeric fields plus soil, water and location.",
+      "inputs": {
+        "N": 90.0,
+        "P": 42.0,
+        "K": 43.0,
+        "ph": 6.5,
+        "temperature": 26.0,
+        "humidity": 80.0,
+        "rainfall": 180.0,
+        "soil_type": "Clay soil",
+        "water_source": "rainfed",
+        "season": "Kharif",
+        "state": "WEST BENGAL",
+        "district": "Nadia"
+      },
+      "digest": {
+        "top3": [
+          {
+            "crop": "rice",
+            "score": 0.674651,
+            "confidence": "High",
+            "limited_data": [],
+            "indicative_profit": "High",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "pigeonpea",
+            "score": 0.209725,
+            "confidence": "Low",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Low"
+          },
+          {
+            "crop": "jute",
+            "score": 0.134927,
+            "confidence": "High",
+            "limited_data": [],
+            "indicative_profit": "High",
+            "indicative_risk": "High"
+          }
+        ],
+        "top1": "rice",
+        "assumed_count": 0,
+        "assumed_inputs": [],
+        "resolved": {
+          "state": "WEST BENGAL",
+          "district": "Nadia",
+          "district_key": "19_336",
+          "season": "Kharif",
+          "profile_level": "district_season_profile",
+          "profile_rows": 6
+        }
+      }
+    }
+  ],
+  "sanity_cases": [
+    {
+      "name": "Warm, humid, clay — rice belt",
+      "note": "High rainfall, warm temperature and clay soil in eastern India.",
+      "inputs": {
+        "N": 90.0,
+        "P": 42.0,
+        "K": 43.0,
+        "ph": 6.5,
+        "temperature": 26.0,
+        "humidity": 80.0,
+        "rainfall": 180.0,
+        "soil_type": "Clay soil",
+        "water_source": "rainfed",
+        "season": "Kharif",
+        "state": "WEST BENGAL",
+        "district": "Nadia"
+      },
+      "expected": [
+        "rice",
+        "sugarcane"
+      ],
+      "digest": {
+        "top3": [
+          {
+            "crop": "rice",
+            "score": 0.674651,
+            "confidence": "High",
+            "limited_data": [],
+            "indicative_profit": "High",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "pigeonpea",
+            "score": 0.209725,
+            "confidence": "Low",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Low"
+          },
+          {
+            "crop": "jute",
+            "score": 0.134927,
+            "confidence": "High",
+            "limited_data": [],
+            "indicative_profit": "High",
+            "indicative_risk": "High"
+          }
+        ],
+        "top1": "rice",
+        "assumed_count": 0,
+        "assumed_inputs": [],
+        "resolved": {
+          "state": "WEST BENGAL",
+          "district": "Nadia",
+          "district_key": "19_336",
+          "season": "Kharif",
+          "profile_level": "district_season_profile",
+          "profile_rows": 6
+        }
+      },
+      "pass_top3": true,
+      "pass_top1": true
+    },
+    {
+      "name": "Cool, dry Rabi — wheat/gram/mustard",
+      "note": "Low Rabi rainfall and cool temperature in the Punjab wheat belt.",
+      "inputs": {
+        "N": 90.0,
+        "P": 45.0,
+        "K": 45.0,
+        "ph": 7.2,
+        "temperature": 16.0,
+        "humidity": 55.0,
+        "rainfall": 60.0,
+        "soil_type": "Loamy soil",
+        "water_source": "irrigated",
+        "season": "Rabi",
+        "state": "PUNJAB",
+        "district": "Ludhiana"
+      },
+      "expected": [
+        "wheat",
+        "chickpea",
+        "mustard"
+      ],
+      "digest": {
+        "top3": [
+          {
+            "crop": "wheat",
+            "score": 0.64319,
+            "confidence": "High",
+            "limited_data": [],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Medium"
+          },
+          {
+            "crop": "peas",
+            "score": 0.179293,
+            "confidence": "Low",
+            "limited_data": [
+              "context",
+              "econ"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Medium"
+          },
+          {
+            "crop": "mustard",
+            "score": 0.159965,
+            "confidence": "Medium",
+            "limited_data": [
+              "core",
+              "econ_all_india"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Low"
+          }
+        ],
+        "top1": "wheat",
+        "assumed_count": 0,
+        "assumed_inputs": [],
+        "resolved": {
+          "state": "PUNJAB",
+          "district": "Ludhiana",
+          "district_key": "03_041",
+          "season": "Rabi",
+          "profile_level": "district_season_profile",
+          "profile_rows": 3
+        }
+      },
+      "pass_top3": true,
+      "pass_top1": true
+    },
+    {
+      "name": "Semi-arid Kharif — pearl millet",
+      "note": "Hot, dry Kharif conditions in western Rajasthan.",
+      "inputs": {
+        "N": 50.0,
+        "P": 25.0,
+        "K": 25.0,
+        "ph": 7.5,
+        "temperature": 32.0,
+        "humidity": 45.0,
+        "rainfall": 250.0,
+        "soil_type": "Sandy soil",
+        "water_source": "rainfed",
+        "season": "Kharif",
+        "state": "RAJASTHAN",
+        "district": "Jodhpur"
+      },
+      "expected": [
+        "pearl millet",
+        "sorghum",
+        "guar"
+      ],
+      "digest": {
+        "top3": [
+          {
+            "crop": "pearl millet",
+            "score": 0.67277,
+            "confidence": "High",
+            "limited_data": [],
+            "indicative_profit": "Medium",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "maize",
+            "score": 0.148575,
+            "confidence": "Medium",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "Low",
+            "indicative_risk": "Medium"
+          },
+          {
+            "crop": "groundnut",
+            "score": 0.110244,
+            "confidence": "Low",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "High",
+            "indicative_risk": "High"
+          }
+        ],
+        "top1": "pearl millet",
+        "assumed_count": 0,
+        "assumed_inputs": [],
+        "resolved": {
+          "state": "RAJASTHAN",
+          "district": "Jodhpur",
+          "district_key": "08_113",
+          "season": "Kharif",
+          "profile_level": "district_season_profile",
+          "profile_rows": 3
+        }
+      },
+      "pass_top3": true,
+      "pass_top1": true
+    },
+    {
+      "name": "Irrigated subtropical — sugarcane",
+      "note": "High nutrient demand and warm, humid conditions in western UP.",
+      "inputs": {
+        "N": 175.0,
+        "P": 80.0,
+        "K": 135.0,
+        "ph": 7.0,
+        "temperature": 25.0,
+        "humidity": 75.0,
+        "rainfall": 150.0,
+        "soil_type": "Loamy soil",
+        "water_source": "irrigated",
+        "season": "Kharif",
+        "state": "UTTAR PRADESH",
+        "district": "Meerut"
+      },
+      "expected": [
+        "sugarcane",
+        "rice"
+      ],
+      "digest": {
+        "top3": [
+          {
+            "crop": "sugarcane",
+            "score": 0.471766,
+            "confidence": "Medium",
+            "limited_data": [
+              "econ"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Medium"
+          },
+          {
+            "crop": "rice",
+            "score": 0.314337,
+            "confidence": "Medium",
+            "limited_data": [],
+            "indicative_profit": "High",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "finger millet",
+            "score": 0.142555,
+            "confidence": "Low",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Low"
+          }
+        ],
+        "top1": "sugarcane",
+        "assumed_count": 0,
+        "assumed_inputs": [],
+        "resolved": {
+          "state": "UTTAR PRADESH",
+          "district": "Meerut",
+          "district_key": "09_138",
+          "season": "Kharif",
+          "profile_level": "district_season_profile",
+          "profile_rows": 4
+        }
+      },
+      "pass_top3": true,
+      "pass_top1": true
+    },
+    {
+      "name": "Central India Rabi — chickpea",
+      "note": "Cool, moderate Rabi with low nitrogen demand in Madhya Pradesh.",
+      "inputs": {
+        "N": 50.0,
+        "P": 30.0,
+        "K": 30.0,
+        "ph": 6.5,
+        "temperature": 22.0,
+        "humidity": 60.0,
+        "rainfall": 80.0,
+        "soil_type": "Loamy soil",
+        "water_source": "rainfed",
+        "season": "Rabi",
+        "state": "MADHYA PRADESH",
+        "district": "Vidisha"
+      },
+      "expected": [
+        "chickpea",
+        "wheat"
+      ],
+      "digest": {
+        "top3": [
+          {
+            "crop": "chickpea",
+            "score": 0.437585,
+            "confidence": "High",
+            "limited_data": [],
+            "indicative_profit": "Low",
+            "indicative_risk": "Low"
+          },
+          {
+            "crop": "wheat",
+            "score": 0.307612,
+            "confidence": "Medium",
+            "limited_data": [],
+            "indicative_profit": "High",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "rice",
+            "score": 0.208541,
+            "confidence": "Medium",
+            "limited_data": [
+              "econ"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Medium"
+          }
+        ],
+        "top1": "chickpea",
+        "assumed_count": 0,
+        "assumed_inputs": [],
+        "resolved": {
+          "state": "MADHYA PRADESH",
+          "district": "Vidisha",
+          "district_key": "23_443",
+          "season": "Rabi",
+          "profile_level": "district_season_profile",
+          "profile_rows": 3
+        }
+      },
+      "pass_top3": true,
+      "pass_top1": true
+    },
+    {
+      "name": "Saurashtra Kharif — groundnut",
+      "note": "Sandy loam, warm Kharif in Gujarat.",
+      "inputs": {
+        "N": 65.0,
+        "P": 50.0,
+        "K": 50.0,
+        "ph": 6.8,
+        "temperature": 28.0,
+        "humidity": 65.0,
+        "rainfall": 100.0,
+        "soil_type": "Sandy soil",
+        "water_source": "rainfed",
+        "season": "Kharif",
+        "state": "GUJARAT",
+        "district": "Junagadh"
+      },
+      "expected": [
+        "groundnut",
+        "cotton"
+      ],
+      "digest": {
+        "top3": [
+          {
+            "crop": "groundnut",
+            "score": 0.752564,
+            "confidence": "High",
+            "limited_data": [],
+            "indicative_profit": "High",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "pearl millet",
+            "score": 0.102471,
+            "confidence": "Low",
+            "limited_data": [],
+            "indicative_profit": "Low",
+            "indicative_risk": "Low"
+          },
+          {
+            "crop": "cotton",
+            "score": 0.092217,
+            "confidence": "Low",
+            "limited_data": [],
+            "indicative_profit": "High",
+            "indicative_risk": "High"
+          }
+        ],
+        "top1": "groundnut",
+        "assumed_count": 0,
+        "assumed_inputs": [],
+        "resolved": {
+          "state": "GUJARAT",
+          "district": "Junagadh",
+          "district_key": "24_479",
+          "season": "Kharif",
+          "profile_level": "district_season_profile",
+          "profile_rows": 4
+        }
+      },
+      "pass_top3": true,
+      "pass_top1": true
+    },
+    {
+      "name": "Humid eastern India — jute/rice",
+      "note": "Warm, humid Kharif with moderate nutrients in West Bengal.",
+      "inputs": {
+        "N": 80.0,
+        "P": 40.0,
+        "K": 40.0,
+        "ph": 6.8,
+        "temperature": 30.0,
+        "humidity": 85.0,
+        "rainfall": 180.0,
+        "soil_type": "Loamy soil",
+        "water_source": "rainfed",
+        "season": "Kharif",
+        "state": "WEST BENGAL",
+        "district": "Nadia"
+      },
+      "expected": [
+        "jute",
+        "rice"
+      ],
+      "digest": {
+        "top3": [
+          {
+            "crop": "jute",
+            "score": 0.429628,
+            "confidence": "High",
+            "limited_data": [],
+            "indicative_profit": "High",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "pigeonpea",
+            "score": 0.226145,
+            "confidence": "Low",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Low"
+          },
+          {
+            "crop": "rice",
+            "score": 0.202185,
+            "confidence": "High",
+            "limited_data": [],
+            "indicative_profit": "High",
+            "indicative_risk": "High"
+          }
+        ],
+        "top1": "jute",
+        "assumed_count": 0,
+        "assumed_inputs": [],
+        "resolved": {
+          "state": "WEST BENGAL",
+          "district": "Nadia",
+          "district_key": "19_336",
+          "season": "Kharif",
+          "profile_level": "district_season_profile",
+          "profile_rows": 6
+        }
+      },
+      "pass_top3": true,
+      "pass_top1": true
+    },
+    {
+      "name": "Perennial garden — banana",
+      "note": "Warm, humid year-round conditions in Tamil Nadu.",
+      "inputs": {
+        "N": 100.0,
+        "P": 80.0,
+        "K": 50.0,
+        "ph": 6.0,
+        "temperature": 27.0,
+        "humidity": 80.0,
+        "rainfall": 110.0,
+        "soil_type": "Loamy soil",
+        "water_source": "irrigated",
+        "season": "Whole Year",
+        "state": "TAMIL NADU",
+        "district": "Theni"
+      },
+      "expected": [
+        "banana",
+        "sugarcane"
+      ],
+      "digest": {
+        "top3": [
+          {
+            "crop": "banana",
+            "score": 0.407743,
+            "confidence": "Medium",
+            "limited_data": [],
+            "indicative_profit": "High",
+            "indicative_risk": "Medium"
+          },
+          {
+            "crop": "sugarcane",
+            "score": 0.236778,
+            "confidence": "Medium",
+            "limited_data": [],
+            "indicative_profit": "Medium",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "sesame",
+            "score": 0.155451,
+            "confidence": "Low",
+            "limited_data": [
+              "econ"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Medium"
+          }
+        ],
+        "top1": "banana",
+        "assumed_count": 0,
+        "assumed_inputs": [],
+        "resolved": {
+          "state": "TAMIL NADU",
+          "district": "Theni",
+          "district_key": "33_624",
+          "season": "Whole Year",
+          "profile_level": "district_season_profile",
+          "profile_rows": 3
+        }
+      },
+      "pass_top3": true,
+      "pass_top1": true
+    },
+    {
+      "name": "Coastal humid — coconut",
+      "note": "High humidity and sandy soil in Kerala.",
+      "inputs": {
+        "N": 20.0,
+        "P": 15.0,
+        "K": 30.0,
+        "ph": 6.0,
+        "temperature": 27.0,
+        "humidity": 95.0,
+        "rainfall": 180.0,
+        "soil_type": "Sandy soil",
+        "water_source": "rainfed",
+        "season": "Whole Year",
+        "state": "KERALA",
+        "district": "Kozhikode"
+      },
+      "expected": [
+        "coconut",
+        "rice"
+      ],
+      "digest": {
+        "top3": [
+          {
+            "crop": "coconut",
+            "score": 0.381224,
+            "confidence": "Low",
+            "limited_data": [
+              "context"
+            ],
+            "indicative_profit": "Low",
+            "indicative_risk": "Low"
+          },
+          {
+            "crop": "sesame",
+            "score": 0.218356,
+            "confidence": "Low",
+            "limited_data": [
+              "econ"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Medium"
+          },
+          {
+            "crop": "rice",
+            "score": 0.178237,
+            "confidence": "Medium",
+            "limited_data": [
+              "econ"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "Medium"
+          }
+        ],
+        "top1": "coconut",
+        "assumed_count": 0,
+        "assumed_inputs": [],
+        "resolved": {
+          "state": "KERALA",
+          "district": "Kozhikode",
+          "district_key": "32_591",
+          "season": "Whole Year",
+          "profile_level": "district_season_profile",
+          "profile_rows": 5
+        }
+      },
+      "pass_top3": true,
+      "pass_top1": true
+    },
+    {
+      "name": "Black-soil cotton belt",
+      "note": "Black soil and warm Kharif in Vidarbha, Maharashtra.",
+      "inputs": {
+        "N": 85.0,
+        "P": 45.0,
+        "K": 45.0,
+        "ph": 7.5,
+        "temperature": 25.0,
+        "humidity": 75.0,
+        "rainfall": 80.0,
+        "soil_type": "Black Soil",
+        "water_source": "rainfed",
+        "season": "Kharif",
+        "state": "MAHARASHTRA",
+        "district": "Akola"
+      },
+      "expected": [
+        "cotton",
+        "sorghum",
+        "soybean"
+      ],
+      "digest": {
+        "top3": [
+          {
+            "crop": "cotton",
+            "score": 0.486325,
+            "confidence": "Medium",
+            "limited_data": [],
+            "indicative_profit": "High",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "rice",
+            "score": 0.25927,
+            "confidence": "Medium",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "Medium",
+            "indicative_risk": "High"
+          },
+          {
+            "crop": "castor",
+            "score": 0.235,
+            "confidence": "Medium",
+            "limited_data": [
+              "econ_all_india"
+            ],
+            "indicative_profit": "High",
+            "indicative_risk": "Low"
+          }
+        ],
+        "top1": "cotton",
+        "assumed_count": 0,
+        "assumed_inputs": [],
+        "resolved": {
+          "state": "MAHARASHTRA",
+          "district": "Akola",
+          "district_key": "27_501",
+          "season": "Kharif",
+          "profile_level": "district_season_profile",
+          "profile_rows": 4
+        }
+      },
+      "pass_top3": true,
+      "pass_top1": true
+    }
+  ],
+  "sanity_summary": {
+    "count": 10,
+    "top3_pass": 10,
+    "top1_pass": 10
+  },
+  "output_policy": {
+    "absolute_currency_values": "forbidden",
+    "economics": "relative percentiles and High/Medium/Low only",
+    "fertilizer": "no product doses; confirm with local soil testing lab / agriculture officer"
+  }
+}

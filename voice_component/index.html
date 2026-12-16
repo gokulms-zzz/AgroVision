@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgroVision voice assistant</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="root">
+    <section id="guideView" class="voice-card" hidden>
+      <div class="voice-topline">
+        <span id="stepLabel" class="voice-step"></span>
+        <span id="languageChip" class="voice-language"></span>
+      </div>
+
+      <p id="promptText" class="voice-prompt" aria-live="polite"></p>
+
+      <div class="voice-mic-row">
+        <button id="micButton" class="voice-mic" type="button" aria-label="Start voice input">
+          <svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="23"></line>
+            <line x1="8" y1="23" x2="16" y2="23"></line>
+          </svg>
+          <svg class="stop-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="5" y="5" width="14" height="14" rx="2"></rect>
+          </svg>
+        </button>
+        <div class="av-waveform" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <p id="statusText" class="voice-status" role="status" aria-live="polite"></p>
+      <p id="heardText" class="voice-heard" aria-live="polite"></p>
+
+      <div id="progressStrips" class="voice-progress" aria-hidden="true"></div>
+
+      <div class="voice-actions">
+        <button id="backButton" class="voice-link" type="button"></button>
+        <label class="voice-toggle">
+          <input id="readToggle" type="checkbox" checked>
+          <span id="readToggleLabel"></span>
+        </label>
+        <button id="restartButton" class="voice-link" type="button"></button>
+      </div>
+
+      <p id="tipText" class="voice-tip"></p>
+    </section>
+
+    <section id="doneView" class="voice-card voice-done" hidden>
+      <p id="doneTitle" class="voice-done-title" role="status" aria-live="polite"></p>
+      <p id="doneText" class="voice-done-text"></p>
+      <p id="valuesHeardLabel" class="voice-values-label"></p>
+      <div id="valueChips" class="voice-chips"></div>
+      <div class="voice-actions voice-done-actions">
+        <button id="recordAgainButton" class="voice-secondary" type="button"></button>
+      </div>
+    </section>
+
+    <section id="blockedView" class="voice-card voice-blocked" hidden>
+      <p id="blockedText" class="voice-blocked-text" role="status" aria-live="polite"></p>
+      <p id="blockedTip" class="voice-tip"></p>
+    </section>
+
+    <section id="speakerView" class="voice-card voice-speaker" hidden>
+      <div class="voice-speaker-row">
+        <button id="playButton" class="voice-play" type="button">
+          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z"></path>
+          </svg>
+          <svg class="stop-icon play-stop-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+          </svg>
+          <span id="playLabel"></span>
+        </button>
+        <div class="av-soundwave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <span id="speakerStatus" class="voice-speaker-status" role="status" aria-live="polite"></span>
+      </div>
+      <p id="speechPreview" class="voice-speech-preview"></p>
+    </section>
+
+    <p id="bootStatus" class="voice-boot">Loading voice assistant…</p>
+  </div>
+
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
