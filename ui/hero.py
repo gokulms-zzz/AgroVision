@@ -74,7 +74,7 @@ def render_hero(
         f'<section class="av-hero" aria-label="AgroVision overview">'
         f'<div class="av-hero-video-wrap" aria-hidden="true">'
         f'<video class="av-hero-video av-ambient-video" autoplay muted loop playsinline preload="auto"'
-        f' poster="/static/hero_poster.svg">'
+        f' poster="/static/hero_poster.svg" onerror="this.style.display=\'none\'">'
         f'<source src="/static/wheat_field.mp4" type="video/mp4">'
         f'<source src="/static/wheat_field.webm" type="video/webm">'
         f'</video>'

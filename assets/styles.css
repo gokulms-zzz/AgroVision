@@ -846,6 +846,12 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
   transform: scale(1.02);
 }
 
+/* Fallback when video fails to load */
+.av-hero-video[style*="display: none"],
+.av-hero-video:not([style]) {
+  /* Video will be hidden by onerror, poster shows through */
+}
+
 .av-hero-scrim {
   position: absolute;
   inset: 0;
