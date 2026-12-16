@@ -1716,16 +1716,16 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 div.stButton > button[kind="primary"] {
   position: relative;
   overflow: hidden;
-  min-height: 52px !important;
+  min-height: 56px !important;
   border-radius: 999px !important;
-  background: linear-gradient(135deg, #EAD098 0%, #D9B46A 100%) !important;
-  border: 1px solid rgba(234, 208, 152, 0.58) !important;
+  background: linear-gradient(135deg, #d9b46a 0%, #b5793f 100%) !important;
+  border: none !important;
   color: #070908 !important;
-  font-size: 0.96rem !important;
+  font-size: 1rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.02em !important;
-  box-shadow: 0 14px 30px -8px rgba(217, 180, 106, 0.38) !important;
-  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-base) var(--ease) !important;
+  box-shadow: 0 8px 24px -4px rgba(217, 180, 106, 0.45) !important;
+  transition: transform var(--t-fast) var(--ease), box-shadow var(--t-base) var(--ease), background var(--t-fast) var(--ease) !important;
 }
 
 .st-key-submit_wrap button[kind="primary"] p,
@@ -1750,9 +1750,11 @@ div.stButton > button[kind="primary"]::after {
   pointer-events: none;
 }
 
-.st-key-submit_wrap button[kind="primary"]:hover {
+.st-key-submit_wrap button[kind="primary"]:hover,
+div.stButton > button[kind="primary"]:hover {
   transform: translateY(-2px);
-  box-shadow: 0 18px 36px -8px rgba(217, 180, 106, 0.54) !important;
+  box-shadow: 0 20px 40px -8px rgba(217, 180, 106, 0.55) !important;
+  background: linear-gradient(135deg, #ead098 0%, #d9b46a 100%) !important;
 }
 
 .st-key-submit_wrap button[kind="primary"]:hover::after,
@@ -1760,8 +1762,9 @@ div.stButton > button[kind="primary"]:hover::after {
   left: 140%;
 }
 
-.st-key-submit_wrap button[kind="primary"]:active {
-  transform: translateY(0) scale(0.99);
+.st-key-submit_wrap button[kind="primary"]:active,
+div.stButton > button[kind="primary"]:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .av-analyzing-card {

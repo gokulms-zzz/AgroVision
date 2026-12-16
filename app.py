@@ -1488,20 +1488,10 @@ with farmer_tab:
                 auto_speak=bool(st.session_state.pop("agrovision_speak_new", False)),
                 key="agrovision_voice_speaker",
             )
-    else:
-        st.info(clean_text(tr("no_result_info")))
+        else:
+            st.info(clean_text(tr("no_result_info")))
 
-    render_video_showcase(
-        kicker="02 // FIELD TO FUSION ENGINE",
-        title=tr("about_fusion_heading"),
-        description=tr("about_fusion_text"),
-        specs=[
-            (tr("metric_candidate_crops"), f"{candidate_count}"),
-            (tr("sidebar_district_profiles"), f"{len(profile):,}"),
-            (tr("stage_core"), "40%"),
-            (tr("stage_context"), "50%"),
-        ],
-    )
+    # render_video_showcase removed - was showing unwanted video band section
 
 
 # ============================================================
