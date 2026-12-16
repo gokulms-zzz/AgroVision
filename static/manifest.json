@@ -12,13 +12,13 @@
   "dir": "ltr",
   "icons": [
     {
-      "src": "/app/static/icon-192.png",
+      "src": "/static/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable any"
     },
     {
-      "src": "/app/static/icon-512.png",
+      "src": "/static/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable any"
@@ -26,14 +26,14 @@
   ],
   "screenshots": [
     {
-      "src": "/app/static/editorial_field_hero.webp",
+      "src": "/static/editorial_field_hero.webp",
       "sizes": "720x1280",
       "type": "image/webp",
       "form_factor": "narrow",
       "label": "AgroVision home screen"
     },
     {
-      "src": "/app/static/editorial_field_hero.webp",
+      "src": "/static/editorial_field_hero.webp",
       "sizes": "1280x720",
       "type": "image/webp",
       "form_factor": "wide",

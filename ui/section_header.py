@@ -150,9 +150,9 @@ def render_video_showcase(
     st.markdown(
         f'<section class="av-video-band" aria-label="Agronomic craft showcase">'
         f'<div class="av-video-band-media" aria-hidden="true">'
-        f'<video class="av-video-band-video av-ambient-video" autoplay muted loop playsinline preload="metadata" poster="/app/static/about_banner.svg">'
-        f'<source src="/app/static/rice_field.mp4" type="video/mp4">'
-        f'<source src="/app/static/rice_field.webm" type="video/webm">'
+        f'<video class="av-video-band-video av-ambient-video" autoplay muted loop playsinline preload="metadata" poster="/static/about_banner.svg">'
+        f'<source src="/static/rice_field.mp4" type="video/mp4">'
+        f'<source src="/static/rice_field.webm" type="video/webm">'
         f'</video>'
         f'</div>'
         f'<div class="av-video-band-scrim" aria-hidden="true"></div>'
@@ -221,7 +221,7 @@ def render_interactive_enhancer(nav_meta: dict | None = None, lang: str = DEFAUL
                 var link = doc.createElement('link');
                 link.id = 'av-manifest-link';
                 link.rel = 'manifest';
-                link.href = '/app/static/manifest.json';
+                link.href = '/static/manifest.json';
                 head.appendChild(link);
               }}
               if (!doc.getElementById('av-theme-color')) {{
@@ -235,7 +235,7 @@ def render_interactive_enhancer(nav_meta: dict | None = None, lang: str = DEFAUL
                 var at = doc.createElement('link');
                 at.id = 'av-apple-touch-icon';
                 at.rel = 'apple-touch-icon';
-                at.href = '/app/static/apple-touch-icon.png';
+                at.href = '/static/apple-touch-icon.png';
                 head.appendChild(at);
               }}
             }}
@@ -416,7 +416,7 @@ def render_interactive_enhancer(nav_meta: dict | None = None, lang: str = DEFAUL
                   '</div>' +
                   '<div class="av-menu-right">' +
                     '<div>' +
-                      '<img class="av-menu-photo" src="/app/static/editorial_soil_botanical.jpg" alt="Botanical soil macro">' +
+                      '<img class="av-menu-photo" src="/static/editorial_soil_botanical.jpg" alt="Botanical soil macro">' +
                     '</div>' +
                     '<div class="av-menu-specs">' +
                       '<div class="av-menu-spec"><div class="av-menu-spec-k">Dataset Records</div><div class="av-menu-spec-v" id="av-spec-records"></div></div>' +

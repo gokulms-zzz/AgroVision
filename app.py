@@ -841,26 +841,6 @@ with st.sidebar:
         height=44,
     )
 
-    st.components.v1.html(
-        '<div style="margin-top:0.75rem;padding:0.85rem;border-radius:12px;border:1px dashed rgba(244,239,230,0.13);background:rgba(217,180,106,0.06);">'
-        '<div style="font-family:Plus Jakarta Sans,Inter,sans-serif;font-size:0.78rem;font-weight:700;color:#f4efe6;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.45rem;">Install / Add to Home Screen</div>'
-        '<button id="av-install-btn" style="background:linear-gradient(135deg,#EAD098,#D9B46A);border:none;border-radius:999px;color:#070908;padding:0.45rem 1rem;font-weight:700;font-size:0.78rem;cursor:pointer;width:100%;margin-bottom:0.4rem;">Install App</button>'
-        '<div style="font-family:Plus Jakarta Sans,Inter,sans-serif;font-size:0.68rem;color:#d6cebf;line-height:1.45;">'
-        '<b>Android (Chrome):</b> tap "Install App" above, or menu &rarr; Add to Home Screen.<br>'
-        '<b>iOS (Safari):</b> tap Share &rarr; "Add to Home Screen."<br>'
-        '<i>Streamlit is not an offline PWA — this is a home-screen shortcut that still needs internet.</i>'
-        '</div>'
-        '</div>'
-        '<script>'
-        '(function(){var b=document.getElementById("av-install-btn");if(!b)return;'
-        'b.onclick=function(){try{window.parent.avInstallApp?.()}catch(e){}};'
-        'var p=window.parent;p.addEventListener?p.addEventListener("av-install-ready",function(){b.style.display="inline-block"},{once:true}):0;'
-        'b.style.display=(p.navigator&&/Android/.test(p.navigator.userAgent))?"inline-block":"none";'
-        '})();'
-        '</script>',
-        height=210,
-    )
-
     st.markdown("---")
 
 st.sidebar.markdown(f"#### {escape(clean_text(tr('help_quick_start')))}")
