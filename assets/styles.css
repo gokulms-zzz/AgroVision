@@ -899,7 +899,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
   padding: 0 1.5rem;
   border-radius: 999px;
   border: 1px solid transparent;
-  color: #070908;
+  color: #ead098;
   font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -922,15 +922,15 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
 }
 
 .av-hero-cta--secondary {
-  background: rgba(244, 239, 230, 0.08);
-  border: 1px solid var(--border);
-  color: var(--text);
-  box-shadow: none;
+  background: linear-gradient(135deg, #070908 0%, #0a120e 100%);
+  border: 1px solid #d9b46a;
+  color: #ead098;
+  box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.6);
 }
 .av-hero-cta--secondary:hover {
-  border-color: var(--border-gold);
-  color: var(--accent-bright);
-  background: rgba(244, 239, 230, 0.14);
+  transform: translateY(-2px);
+  border-color: #ead098;
+  box-shadow: 0 18px 36px -8px rgba(217, 180, 106, 0.4);
 }
 
 .av-eyebrow {

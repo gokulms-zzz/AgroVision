@@ -965,8 +965,8 @@ render_hero(
     title_html=tr("hero_title"),
     subtitle=tr("hero_text"),
     meta_tag=tr("hero_tag"),
-    cta_primary="Get Top 3 Recommendations",
-    cta_secondary="How It Works",
+    cta_primary="hero_cta_primary",
+    cta_secondary="hero_cta_secondary",
     cta_primary_action="scroll-form",
     cta_secondary_action="open-insights",
 )

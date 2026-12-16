@@ -7,6 +7,7 @@ from html import escape
 
 import streamlit as st
 
+from i18n import translate as tr
 from ui.icons import clean_text, icon
 
 
@@ -48,17 +49,21 @@ def render_hero(
     safe_sub = escape(clean_text(subtitle))
     safe_meta = escape(clean_text(meta_tag))
 
+    # Translate CTA button labels via i18n
+    primary_label = tr(cta_primary) if cta_primary else None
+    secondary_label = tr(cta_secondary) if cta_secondary else None
+
     primary_html = ""
     secondary_html = ""
     if cta_primary:
         primary_html = (
             f'<a class="av-hero-cta av-hero-cta--primary" data-av-action="{cta_primary_action}"'
-            f' role="button">{escape(clean_text(cta_primary))}</a>'
+            f' role="button">{escape(clean_text(primary_label))}</a>'
         )
     if cta_secondary:
         secondary_html = (
             f'<a class="av-hero-cta av-hero-cta--secondary" data-av-action="{cta_secondary_action}"'
-            f' role="button">{escape(clean_text(cta_secondary))}</a>'
+            f' role="button">{escape(clean_text(secondary_label))}</a>'
         )
     ctas_html = (
         f'<div class="av-hero-ctas">{primary_html}{secondary_html}</div>' if ctas_needed(cta_primary, cta_secondary) else ""
