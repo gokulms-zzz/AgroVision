@@ -234,17 +234,23 @@ except Exception as error:  # pragma: no cover - defensive startup path
     st.info(tr("error_check_csv"))
     st.stop()
 
-data = bundle["data"]
-ranges = bundle["ranges"]
-profile = fusion_assets["profile"]
-state_districts = fusion_assets["state_districts"]
-states = fusion_assets["states"]
-seasons = fusion_assets["seasons"]
-candidate_count = len(
-    set(fusion_assets["core_bundle"].get("classes", []))
-    | set((fusion_assets["context_bundle"] or {}).get("classes", []))
-)
-profile_range = profile_numeric_ranges(profile)
+try:
+    data = bundle["data"]
+    ranges = bundle["ranges"]
+    profile = fusion_assets["profile"]
+    state_districts = fusion_assets["state_districts"]
+    states = fusion_assets["states"]
+    seasons = fusion_assets["seasons"]
+    candidate_count = len(
+        set(fusion_assets["core_bundle"].get("classes", []))
+        | set((fusion_assets["context_bundle"] or {}).get("classes", []))
+    )
+    profile_range = profile_numeric_ranges(profile)
+except Exception as error:  # pragma: no cover - defensive startup path
+    st.error(tr("error_model_prefix", error=error))
+    st.info(tr("error_check_csv"))
+    st.stop()
+
 # Widget bounds cover both the legacy Kaggle CSV and the district profile so
 # that district averages beyond the original 22-crop limits remain editable.
 input_ranges: dict[str, dict[str, float]] = {}
