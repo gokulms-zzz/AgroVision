@@ -906,7 +906,7 @@ div[data-testid="stVerticalBlockBorderWrapper"] {
   cursor: pointer;
   transition: transform var(--t-fast) var(--ease), box-shadow var(--t-base) var(--ease),
     background var(--t-fast) var(--ease);
-  text-decoration: none;
+  text-decoration: none !important;
 }
 
 .av-hero-cta--primary {
