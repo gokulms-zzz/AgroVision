@@ -99,7 +99,7 @@ def load_fusion_assets() -> dict[str, Any]:
         "econ_table": load_econ_table(ECON_TABLE_PATH),
         "core_bundle": load_core_bundle("single"),
         "core_ensemble": load_core_bundle("ensemble"),
-        "context_bundle": load_context_bundle(),
+        "context_bundle": None,
         "crop_ranges": _load_crop_ranges_cached(),
         "season_map": _load_season_map_cached(),
         "context_frame": _load_context_frame_cached(),
@@ -107,8 +107,18 @@ def load_fusion_assets() -> dict[str, Any]:
         "states": sorted(state_districts),
         "seasons": seasons,
     }
-    for bundle_key in ("core_bundle", "core_ensemble", "context_bundle"):
+    try:
+        assets["context_bundle"] = load_context_bundle()
+    except FileNotFoundError:
+        # Context-prior model (~256 MB) is deliberately not committed to GitHub
+        # (100 MB file cap).  It is regenerated locally by scripts/train_phase5.py
+        # and self-heals on first boot.  On Streamlit Cloud a fresh clone won't
+        # have it, so we fall back to running without the context stage.
+        pass
+    for bundle_key in ("core_bundle", "core_ensemble"):
         _use_single_thread(assets[bundle_key].get("estimator"))
+    if assets["context_bundle"] is not None:
+        _use_single_thread(assets["context_bundle"].get("estimator"))
     return assets
 
 

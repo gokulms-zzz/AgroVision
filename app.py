@@ -242,10 +242,9 @@ states = fusion_assets["states"]
 seasons = fusion_assets["seasons"]
 candidate_count = len(
     set(fusion_assets["core_bundle"].get("classes", []))
-    | set(fusion_assets["context_bundle"].get("classes", []))
+    | set((fusion_assets["context_bundle"] or {}).get("classes", []))
 )
 profile_range = profile_numeric_ranges(profile)
-
 # Widget bounds cover both the legacy Kaggle CSV and the district profile so
 # that district averages beyond the original 22-crop limits remain editable.
 input_ranges: dict[str, dict[str, float]] = {}
