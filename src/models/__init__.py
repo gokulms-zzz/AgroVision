@@ -7,3 +7,10 @@ needed.  Phase 4 adds the core-suitability layer; Phase 5 adds the Stage 2
 district-context prior and Stage 3 relative-economics table.  The Streamlit app
 still uses the legacy Phase 2 bundle.
 """
+
+from . import predict
+from . import predict_core
+from . import predict_context
+from . import econ_table
+
+__all__ = ["predict", "predict_core", "predict_context", "econ_table"]
