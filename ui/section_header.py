@@ -150,7 +150,7 @@ def render_video_showcase(
     st.markdown(
         f'<section class="av-video-band" aria-label="Agronomic craft showcase">'
         f'<div class="av-video-band-media" aria-hidden="true">'
-        f'<video class="av-video-band-video av-ambient-video" autoplay muted loop playsinline preload="auto" poster="/static/about_banner.svg" controls>'
+        f'<video class="av-video-band-video av-ambient-video" autoplay muted loop playsinline preload="auto" poster="/static/about_banner.svg">'
         f'<source src="/static/rice_field.mp4" type="video/mp4">'
         f'<source src="/static/rice_field.webm" type="video/webm">'
         f'</video>'
